@@ -24,13 +24,6 @@ class dynamicArray
     capacityDataType capacity = 32;
   public:
     typedef dynamicArray<itemsDataType, sizeDataType, capacityDataType> dynamicArraySelf;
-    
-    typedef struct
-    {
-      itemsDataType item;
-      bool found;
-    }
-    itemFoundStruct;
 
     typedef void (*forEach_callback)(itemsDataType);
     typedef void (*forEach1_callback)(itemsDataType, sizeDataType);
@@ -1118,7 +1111,7 @@ class dynamicArray
     search(dynamicArraySelf *sourceDynamicArray)
     {
       dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences;
-      sizeDataType longestPrefixSuffixTable[sourceDynamicArray->size] = {};
+      sizeDataType longestPrefixSuffixTable[sourceDynamicArray->getSize()] = {};
       for
       (
         sizeDataType position = 1,
@@ -1133,12 +1126,12 @@ class dynamicArray
           position++;
         }
         else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
         {
           longestPrefixSuffixTable[position] = 0;
           position++;
         }
-        else
-          candidate = longestPrefixSuffixTable[candidate - 1];
       }
 
       for
@@ -1152,18 +1145,16 @@ class dynamicArray
         {
           thisIndex++;
           sourceIndex++;
+          if (sourceIndex == sourceDynamicArray->size)
+          {
+            occurences.push(thisIndex - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
         }
-        else if (thisIndex)
-          sourceIndex++;
-        else
-          thisIndex = longestPrefixSuffixTable[thisIndex - 1];
-
-        if (sourceIndex == sourceDynamicArray->size)
-        {
-          occurences.push(thisIndex - sourceIndex);
+        else if (sourceIndex)
           sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
-        }
-          
+        else
+          thisIndex++;
       }
 
       return occurences;
@@ -1172,7 +1163,15 @@ class dynamicArray
     dynamicArray<dynamicArraySelf, sizeDataType, capacityDataType>
     split(dynamicArraySelf *sourceDynamicArray)
     {
-      dynamicArray<dynamicArray<itemsDataType, sizeDataType, capacityDataType>> splitArray;
+      dynamicArray<dynamicArraySelf, sizeDataType, capacityDataType> splitArray;
+      dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceDynamicArray);
+      
+      for (sizeDataType i = 0, save = 0; i < occurences.getSize(); i++)
+      {
+        for (sizeDataType j = save; j < occurences.at(i); j++)
+          splitArray.at(i).push(splitArray.at(i).at(j));
+        save = occurences.at(i) + sourceDynamicArray->size;
+      }
       return splitArray;
     }
 };

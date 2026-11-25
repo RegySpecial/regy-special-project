@@ -4,20 +4,46 @@
 class font
 {
   private:
-	  Font identifier;
-		char *foundry,
-		     *family;
+    Font identifier = 0;
+    char *foundry,
+         *family;
     unsigned int size,
-		             weight,
-								 slant,
-								 style;
+           weight,
+           slant,
+           style;
   public:
-    font(widget *wgt, char *family, unsigned int size, unsigned int weight)
-		{
-			this->identifier = XLoadFont(wgt->app->display, family);
-			this->family = family;
-			this->size = size;
-			this->weight = weight;
-		}
+    font(char *family, unsigned int size, unsigned int weight);
+    inline Font getIdentifier() const
+    {
+      return this->identifier;
+    }
+    inline char *getFoundry() const
+    {
+      return this->foundry;
+    }
+    inline char *getFamily() const
+    {
+      return this->family;
+    }
+    inline unsigned int getSize() const
+    {
+      return this->size;
+    }
+      inline unsigned int getWeight() const
+    {
+      return this->weight;
+    }
+    inline unsigned int getSlant() const
+    {
+      return this->slant;
+    }
+    inline unsigned int getStyle() const
+    {
+      return this->style;
+    }
+    bool setSize(unsigned int size);
+    bool setWeight(unsigned int weight);
+    bool setSlant(unsigned int slant);
+    bool setStyle(unsigned int style);
 };
 #endif

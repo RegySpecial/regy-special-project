@@ -19,6 +19,10 @@ typedef wayland_window windowType;
 typedef Display displayConnection;
 typedef Window windowType;
 class application;
+class event;
 class widget;
+class screen;
+class font;
+class border;
 #endif
 #endif

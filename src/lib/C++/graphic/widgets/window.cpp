@@ -34,7 +34,7 @@ window::window(application *app, const char *title)
   WNDCLASSA windowClass = {
     .style = CS_HREDRAW | CS_VREDRAW | CS_OWNDC,
     .lpfnWndProc = WindowProc,
-    .hInstance = this->hInst,
+    .hInstance = this->instanceHandle  ,
     .hIcon = (HICON) LoadImageA
     (
       windowClass.hInstance,

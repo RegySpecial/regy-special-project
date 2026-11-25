@@ -365,7 +365,7 @@ long __stdcall WindowProc(HWND hwnd, unsigned int uMsg, unsigned int wParam, lon
       return DefWindowProc(hwnd, uMsg, wParam, lParam);
   }
 }
-int APIENTRY WinMain(HINSTANCE hInst,HINSTANCE hInstPrev,char * cmdline,int cmdshow)
+int APIENTRY WinMain(HINSTANCE instanceHandle  ,HINSTANCE previousInstanceHandle,char * cmdline,int cmdshow)
 {
   char user[40];
   for (char *args=strtok(cmdline," ");args!=NULL;args=strtok(NULL," "))
@@ -396,7 +396,7 @@ int APIENTRY WinMain(HINSTANCE hInst,HINSTANCE hInstPrev,char * cmdline,int cmds
     Gdiplus::GdiplusStartupInput gdiplusStartupInput;
     Gdiplus::GdiplusStartup(&unsignedLongPointer,&gdiplusStartupInput,NULL);
     WNDCLASSA windowClass;
-    windowClass.hInstance=hInst;
+    windowClass.hInstance=instanceHandle  ;
     windowClass.style=CS_HREDRAW|CS_VREDRAW|CS_OWNDC;
     windowClass.lpfnWndProc=WindowProc;
     windowClass.hCursor=LoadCursor(windowClass.hInstance,IDC_ARROW);

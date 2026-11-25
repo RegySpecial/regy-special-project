@@ -1,16 +1,17 @@
 #ifndef screenHpp 
 #define screenHpp
 
-#include "../core.hpp"
+#include "application.hpp"
 
 class screen
 {
-	public:
-	  application *app;
-	  unsigned int width,
-	               height;
-	  int depth;
-		dynamicArray<int> availableDepths;
-		screen(application *app);
+  public:
+    application *app;
+    unsigned int width,
+                 height;
+    int identifier,
+        depth;
+    dynamicArray<int> availableDepths;
+    screen(application *app);
 };
 #endif

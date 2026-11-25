@@ -24,7 +24,7 @@ class pulseCodeModulation
                   pad1[16],
                   reserved[64];
     
-	  long memoryMapOffset;
+    long memoryMapOffset;
 
   public:
     pulseCodeModulation(const char *pulseCodeModulationDriverPath);

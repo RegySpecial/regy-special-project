@@ -72,7 +72,7 @@ int main(int argc, char *argv[], char *envp[])
   bool invalideCpuArchitecture = 1,
        invalideOperatingSystem = 1;
   for (unsigned char i = 0; i < sizeof cpuArchitectures / sizeof *cpuArchitectures; i++)
-    invalideCpuArchitecture = argv[1] != cpuArchitectures[i]; 
+    invalideCpuArchitecture |= argv[1] != cpuArchitectures[i]; 
   
   if (invalideCpuArchitecture)
   {
@@ -81,12 +81,17 @@ int main(int argc, char *argv[], char *envp[])
   }
 
   for (unsigned char i = 0; i < sizeof operatingSystems / sizeof *operatingSystems; i++)
-    invalideOperatingSystem = argv[2] != operatingSystems[i]; 
+    invalideOperatingSystem |= argv[2] != operatingSystems[i]; 
   
   if (invalideOperatingSystem)
   {
     errorMessage("%s is an invalid operating system\n", argv[1]);
     return 1;
+  }
+
+  if (strcmp(argv[1], "build"))
+  {
+    
   }
   
   int cmd = system("echo coso");

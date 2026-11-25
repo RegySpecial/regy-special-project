@@ -34,7 +34,9 @@ extern "C" {
   eventState;
   
   constexpr eventState eventState_min = eventState_mouse_press,
-                       eventState_max = eventState_dragAndDrop_drop;
+                       eventState_max = eventState_dragAndDrop_drop,
+                       eventState_mouse_min = eventState_mouse_press,
+                       eventState_mouse_max = eventState_mouse_release;
 
   typedef enum
   : unsigned char

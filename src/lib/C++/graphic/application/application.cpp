@@ -1,10 +1,10 @@
 #include "../../../../include/lib/c++/graphic/application/application.hpp"
 
 #if defined __WIN32 || defined __WIN64
-application::application(HINSTANCE hInst, HINSTANCE hInstPrev, char *cmdline, int cmdshow)
+application::application(HINSTANCE instanceHandle  , HINSTANCE previousInstanceHandle, char *cmdline, int cmdshow)
 {
-  this->hInst = hInst;
-  this->hInstPrev = hInstPrev;
+  this->instanceHandle   = instanceHandle  ;
+  this->previousInstanceHandle = previousInstanceHandle;
   this->cmdline = cmdline;
   this->cmdshow = cmdshow;
 }

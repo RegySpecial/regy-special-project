@@ -18,7 +18,7 @@ class widget
         height = 0;
     const char *title;
     application *app;
-    dynamicArray<widget> subwidget;
+    dynamicArray<widget> subwidgets;
     widget *parent;
     struct
     {

@@ -11,9 +11,9 @@ class image
         height = 0;
     
     image(const char *path);
-		image(unsigned int x, unsigned int y, int width, int height, unsigned long *pixels);
-		image(unsigned int x, unsigned int y, const char *path);
-		image(unsigned int x, unsigned int y, int width, int height, const char *path);
-		image(int width, int height, const char *path);
-		~image();
+    image(unsigned int x, unsigned int y, int width, int height, unsigned long *pixels);
+    image(unsigned int x, unsigned int y, const char *path);
+    image(unsigned int x, unsigned int y, int width, int height, const char *path);
+    image(int width, int height, const char *path);
+    ~image();
 };

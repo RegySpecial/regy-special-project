@@ -19,24 +19,24 @@ pulseCodeModulation::pulseCodeModulation(const char *pulseCodeModulationDriverPa
   }
   
   this->deviceNumber = pulseCodeModulationInformation.device;
-	this->subdeviceNumber = pulseCodeModulationInformation.subdevice;
+  this->subdeviceNumber = pulseCodeModulationInformation.subdevice;
   this->subdevicesCount = pulseCodeModulationInformation.subdevices_count;
   this->subdevicesAvailables = pulseCodeModulationInformation.subdevices_avail;
   this->streamDirection = pulseCodeModulationInformation.stream;
-	this->cardNumber = pulseCodeModulationInformation.card;
+  this->cardNumber = pulseCodeModulationInformation.card;
   this->cClass = pulseCodeModulationInformation.dev_class;
   this->subclass = pulseCodeModulationInformation.dev_subclass;
 
   unsigned char i = 0;
 
   for (; i < sizeof pulseCodeModulationInformation.id / sizeof *pulseCodeModulationInformation.id; i++)
-	  this->id[i] = pulseCodeModulationInformation.id[i];
+    this->id[i] = pulseCodeModulationInformation.id[i];
   
   for (i = 0; i < sizeof pulseCodeModulationInformation.name / sizeof *pulseCodeModulationInformation.name; i++)
-	  this->deviceName[i] = pulseCodeModulationInformation.name[i];
+    this->deviceName[i] = pulseCodeModulationInformation.name[i];
   
-	for (i = 0; i < sizeof pulseCodeModulationInformation.subname / sizeof *pulseCodeModulationInformation.subname; i++)
-	  this->subdeviceName[i] = pulseCodeModulationInformation.subname[i];
+  for (i = 0; i < sizeof pulseCodeModulationInformation.subname / sizeof *pulseCodeModulationInformation.subname; i++)
+    this->subdeviceName[i] = pulseCodeModulationInformation.subname[i];
   
   for (i = 0; i < sizeof pulseCodeModulationInformation.pad1 / sizeof *pulseCodeModulationInformation.pad1; i++)
     this->pad1[i] = pulseCodeModulationInformation.pad1[i];

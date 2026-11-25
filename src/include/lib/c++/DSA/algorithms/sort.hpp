@@ -25,11 +25,8 @@ extern "C" {
 #if defined __cplusplus || defined c_plusplus
 }
 #endif
-
-
-
 template <typename itemsDataType>
-bool bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
 {
   for (unsigned long long index = 0; index < elementsNumber - 1; index++)
     for (unsigned long long subindex = index + 1; subindex < elementsNumber; subindex++)
@@ -42,7 +39,7 @@ bool bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsD
 }
 
 template <typename itemsDataType>
-bool selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
 {
   for (unsigned long long long index = 0; index < elementsNumber - 1; index++)
   {
@@ -55,7 +52,7 @@ bool selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(ite
 }
 
 template <typename itemsDataType>
-bool quickSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
+void quickSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
 {
   unsigned long i = startIndex - 1;
   itemsDataType tmp;
@@ -81,4 +78,29 @@ bool quickSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDa
   }
 }
 
+template <typename itemsDataType>
+void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+{
+  for (unsigned long long gap = elementsNumber / 2; gap > 0; gap /= 2)
+    for (unsigned long long index = gap; index < elementsNumber; index++)
+      for (unsigned long long subindex = index - gap; subindex >= 0 && items[subindex] > items[subindex + gap]; subindex -= gap)
+      {
+        itemsDataType tmp = items[subindex];
+        items[subindex] = items[subindex + gap];
+        items[subindex + gap] = tmp;
+      }
+}
+
+template <typename itemsDataType>
+void mergeSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+{
+  for (unsigned long long gap = elementsNumber / 2; gap > 0; gap /= 2)
+    for (unsigned long long index = gap; index < elementsNumber; index++)
+      for (unsigned long long subindex = index - gap; subindex >= 0 && items[subindex] > items[subindex + gap]; subindex -= gap)
+      {
+        itemsDataType tmp = items[subindex];
+        items[subindex] = items[subindex + gap];
+        items[subindex + gap] = tmp;
+      }
+}
 #endif

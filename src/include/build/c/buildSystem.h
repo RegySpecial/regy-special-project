@@ -1,6 +1,7 @@
 #ifndef buildSystemH
 #define buildSystemH
 #include <stdlib.h>
+#include <string.h>
 #include "../../main/c/console.h"
 
 #if defined __cplusplus || defined c_plusplus
@@ -63,7 +64,7 @@ extern "C" {
   
 
   static const char
-    cConsole[] = "src/lib/c/console.c",
+    cConsole[] = "src/main/c/console.c",
     cAudioBeepLibrary[] = "src/lib/c/audio/beep.c",
     cColorsLibrary[] = "src/lib/c/colors.c",
     cManageArguments[] = "src/main/c/manageArguments.c",

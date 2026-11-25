@@ -98,27 +98,27 @@ extern "C" {
 
 /* Return type for RetrieveImageData */
 struct RetrieveImageData_return {
-	GoInt r0; /* width */
-	GoInt r1; /* height */
-	char * r2; /* mime */
-	char * r3; /* data */
+  GoInt r0; /* width */
+  GoInt r1; /* height */
+  char * r2; /* mime */
+  char * r3; /* data */
 };
 extern struct RetrieveImageData_return RetrieveImageData(char * path);
 extern void CleanImageData(char * data);
 
 /* Return type for RetrieveDataFromJpegImage */
 struct RetrieveDataFromJpegImage_return {
-	GoInt r0; /* width */
-	GoInt r1; /* height */
-	char * r2; /* data */
+  GoInt r0; /* width */
+  GoInt r1; /* height */
+  char * r2; /* data */
 };
 extern struct RetrieveDataFromJpegImage_return RetrieveDataFromJpegImage(char * path);
 
 /* Return type for RetrieveDataFromPngImage */
 struct RetrieveDataFromPngImage_return {
-	GoInt r0; /* width */
-	GoInt r1; /* height */
-	char * r2; /* data */
+  GoInt r0; /* width */
+  GoInt r1; /* height */
+  char * r2; /* data */
 };
 extern struct RetrieveDataFromPngImage_return RetrieveDataFromPngImage(char * path);
 extern void RetrieveGifData(char * path);
