@@ -267,7 +267,7 @@ class dynamicArray
       for (; 0 <= left && left < right && right <= this->size; left++)
         forEachFunction(this->at(left), left, this);
     }
-    
+
     dynamicArraySelf filter(filter_predicate filterFunction)
     {
       dynamicArraySelf filteredDynamicArray(0, this->capacity);
@@ -1168,8 +1168,7 @@ class dynamicArray
       
       for (sizeDataType i = 0, save = 0; i < occurences.getSize(); i++)
       {
-        for (sizeDataType j = save; j < occurences.at(i); j++)
-          splitArray.at(i).push(splitArray.at(i).at(j));
+        splitArray.at(i).copy(this, save, occurences.at(i));
         save = occurences.at(i) + sourceDynamicArray->size;
       }
       return splitArray;
