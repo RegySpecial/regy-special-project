@@ -10,9 +10,7 @@ int main()
   dynamicArray<unsigned long long> search = array.search(&match);
   dynamicArray<dynamicArray<char>> split = array.split(&match);
   
-  for (unsigned char i = 0; i < split.getSize(); i++)
-    for (unsigned char j = 0; j < split.at(i).getSize(); j++)
-      printf("%d%c", split.at(i).at(j), j < split.at(i).getSize() ? ' ' : '\n');
+  printf("%llu %llu\n", split.getSize(), split.at(0).getSize());
   
   return 0;
 }

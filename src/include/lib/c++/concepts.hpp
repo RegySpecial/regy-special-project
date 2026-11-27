@@ -2,24 +2,99 @@
 #define conceptsHpp
 
 template <typename dataType>
-concept operatorOverloading = requires (dataType a)
+concept additionOverloading = requires (dataType a)
 {
-    {a.operator+};
-    {a.operator-};
-    {a.operator*};
-    {a.operator/};
-    {a.operator%};
-    {a.operator!};
-    {a.operator&&};
-    {a.operator||};
-    {a.operator~};
-    {a.operator&};
-    {a.operator|};
-    {a.operator^};
-    {a.operator<<};
-    {a.operator>>};
-    {a.operator()()};
-    {a.operator->};
+    a.operator+;
+};
+
+template <typename dataType>
+concept subtractionOverloading = requires (dataType a)
+{
+    a.operator-;
+};
+
+template <typename dataType>
+concept multiplicationOverloading = requires (dataType a)
+{
+    a.operator*;
+};
+
+template <typename dataType>
+concept divisionOverloading = requires (dataType a)
+{
+    a.operator/;
+};
+
+template <typename dataType>
+concept remainderOverloading = requires (dataType a)
+{
+    a.operator%;
+};
+
+template <typename dataType>
+concept logicNotOverloading = requires (dataType a)
+{
+    a.operator!;
+};
+
+template <typename dataType>
+concept logicAndOverloading = requires (dataType a)
+{
+    a.operator&&;
+};
+
+template <typename dataType>
+concept logicOrOverloading = requires (dataType a)
+{
+    a.operator||;
+};
+
+template <typename dataType>
+concept bitwiseNotOverloading = requires (dataType a)
+{
+    a.operator~;
+};
+
+template <typename dataType>
+concept BitwiseAndOverloading = requires (dataType a)
+{
+    a.operator&;
+};
+
+template <typename dataType>
+concept bitwiseOrOverloading = requires (dataType a)
+{
+    a.operator|;
+};
+
+template <typename dataType>
+concept bitwiseXorOverloading = requires (dataType a)
+{
+    a.operator^;
+};
+
+template <typename dataType>
+concept leftShiftOverloading = requires (dataType a)
+{
+    a.operator<<;
+};
+
+template <typename dataType>
+concept rightShiftOverloading = requires (dataType a)
+{
+    a.operator>>;
+};
+
+template <typename dataType>
+concept curlParenthesisOverloading = requires (dataType a)
+{
+    a.operator();
+};
+
+template <typename dataType>
+concept arrowOverloading = requires (dataType a)
+{
+    a.operator->;
 };
 
 template <typename signedDataType>

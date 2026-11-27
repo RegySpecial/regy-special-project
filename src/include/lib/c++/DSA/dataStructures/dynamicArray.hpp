@@ -130,6 +130,7 @@ class dynamicArray
 
     bool setCapacity(capacityDataType capacity)
     {
+      this->capacity = capacity;
       this->items = realloc(this->items, sizeof (itemsDataType) * this->capacity);
 
       if (!this->items)
@@ -1111,7 +1112,7 @@ class dynamicArray
     search(dynamicArraySelf *sourceDynamicArray)
     {
       dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences;
-      sizeDataType longestPrefixSuffixTable[sourceDynamicArray->getSize()] = {};
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicArray->getSize(), sizeof (sizeDataType));
       for
       (
         sizeDataType position = 1,
@@ -1156,6 +1157,9 @@ class dynamicArray
         else
           thisIndex++;
       }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
 
       return occurences;
     }
@@ -1163,12 +1167,13 @@ class dynamicArray
     dynamicArray<dynamicArraySelf, sizeDataType, capacityDataType>
     split(dynamicArraySelf *sourceDynamicArray)
     {
-      dynamicArray<dynamicArraySelf, sizeDataType, capacityDataType> splitArray;
-      dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceDynamicArray);
-      
-      for (sizeDataType i = 0, save = 0; i < occurences.getSize(); i++)
+      dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceDynamicArray);      
+      dynamicArray<dynamicArraySelf, sizeDataType, capacityDataType> splitArray(occurences.getSize());
+      sizeDataType save = 0;
+      for (sizeDataType i = 0; i < occurences.getSize(); i++)
       {
-        splitArray.at(i).copy(this, save, occurences.at(i));
+        for (;save < occurences.at(i); save++)
+          splitArray.at(i).push(this->at(save));
         save = occurences.at(i) + sourceDynamicArray->size;
       }
       return splitArray;
