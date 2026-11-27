@@ -93,7 +93,7 @@ template <typename numberType>
 numberType maxBits(numberType data)
 {
   unsigned char maximumBits = 0;
-  for (;readBit(data, maximumBits); maximumBits++);
+  for (; readBit(data, maximumBits); maximumBits++);
   return maximumBits;
 }
 #endif
