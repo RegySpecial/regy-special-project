@@ -89,14 +89,11 @@ firstNumberType bitRangedMoltiplication(firstNumberType firstData, secondNumberT
   return firstData;
 }
 
-template <typename coso>
-class a
+template <typename numberType>
+numberType maxBits(numberType data)
 {
-public:
-  using typeDefinition = a<coso> *;
-  void fuck()
-  {
-    puts("Fuck!");
-  }
-};
+  unsigned char maximumBits = 0;
+  for (;readBit(data, maximumBits); maximumBits++);
+  return maximumBits;
+}
 #endif

@@ -20,7 +20,7 @@ class application
     gameContextStructure gameContextContainer;
     dynamicArray<event> eventQueue;
     dynamicArray<unsigned int> errorQueue;
-    screen *screen;
+    screen *screenInformation;
     #endif
   public:
     #if defined __WIN32 || defined __WIN64
@@ -71,9 +71,9 @@ class application
     {
       return this->errorQueue;
     }
-    inline screen *getScreen() const
+    inline screen getScreenInformation() const
     {
-      return this->screen;
+      return *this->screenInformation;
     }
     #endif
     void eventLoop(unsigned int microseconds);

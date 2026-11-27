@@ -11,7 +11,6 @@ class widget
          eventMask =         ExposureMask | ResizeRedirectMask | StructureNotifyMask,
          dontPropagateMask = 0,
          graphicMask =       0;
-  public:
     unsigned int x = 0,
                  y = 0;
     int width =  0,
