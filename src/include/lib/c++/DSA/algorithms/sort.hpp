@@ -92,15 +92,41 @@ void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDa
 }
 
 template <typename itemsDataType>
-void mergeSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void mergeSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
 {
-  for (unsigned long long gap = elementsNumber / 2; gap > 0; gap /= 2)
-    for (unsigned long long index = gap; index < elementsNumber; index++)
-      for (unsigned long long subindex = index - gap; subindex >= 0 && items[subindex] > items[subindex + gap]; subindex -= gap)
-      {
-        itemsDataType tmp = items[subindex];
-        items[subindex] = items[subindex + gap];
-        items[subindex + gap] = tmp;
-      }
+  if (startIndex < elementsNumber)
+  {
+    const unsigned long long leftSize = (startIndex + elementsNumber) / 2,
+                             rightSize = elementsNumber - leftSize;
+    
+    mergeSort(items, comparisonFunction, startIndex, leftSize);
+    mergeSort(items, comparisonFunction, leftSize, rightSize);
+
+    itemsDataType left[leftSize],
+                  right[rightSize];
+
+    for (unsigned long long i = 0; i < leftSize; i++)
+      left[i] = items[i];
+
+    for (unsigned long long i = 0; i < rightSize; i++)
+      right[i] = items[i];
+
+    unsigned long long l = 0,
+                       r = 0,
+                       o = 0;
+
+    while (l < leftSize && r < rightSize)
+    {
+      items[o] = left[l] < right[r] ? left[l] : right[r];
+      (left[l] < right[r] ? l : r)++;
+      o++;
+    }
+
+    for (; l < leftSize; l++, o++)
+      items[o] = left[l];
+
+    for (; r < rightSize; r++, o++)
+      items[o] = left[r];
+  }
 }
 #endif
