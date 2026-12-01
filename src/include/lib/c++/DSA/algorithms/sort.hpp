@@ -41,12 +41,17 @@ void bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsD
 template <typename itemsDataType>
 void selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
 {
-  for (unsigned long long long index = 0; index < elementsNumber - 1; index++)
+  for (unsigned long long index = 0; index < elementsNumber - 1; index++)
   {
     unsigned long long minOrMax = index + 1;
     for (; minOrMax < elementsNumber; minOrMax++)
     {
       if (comparisonFunction(items[index], items[minOrMax]))
+      {
+        itemsDataType tmp = items[index];
+        items[index] = items[minOrMax];
+        items[minOrMax] = tmp;
+      }
     }
   }
 }
@@ -54,16 +59,16 @@ void selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(ite
 template <typename itemsDataType>
 void quickSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
 {
-  unsigned long i = startIndex - 1;
+  unsigned long long i = startIndex - 1;
   itemsDataType tmp;
   
   if (0 <= startIndex && startIndex < elementsNumber)
   {
     for (; startIndex < elementsNumber; startIndex++)
     {
-      if (comparisonFunction(items[startIndex], items[elementsNumber - 1]))
+      if (comparisonFunction(items[startIndex], items[elementsNumber - 1]) < 0)
       {
-        i++
+        i++;
         tmp = items[i];
         items[i] = items[startIndex];
         items[startIndex] = tmp;
@@ -83,7 +88,7 @@ void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDa
 {
   for (unsigned long long gap = elementsNumber / 2; gap > 0; gap /= 2)
     for (unsigned long long index = gap; index < elementsNumber; index++)
-      for (unsigned long long subindex = index - gap; subindex >= 0 && items[subindex] > items[subindex + gap]; subindex -= gap)
+      for (unsigned long long subindex = index - gap; subindex >= 0 && comparisonFunction(items[subindex], items[subindex + gap]) < 0; subindex -= gap)
       {
         itemsDataType tmp = items[subindex];
         items[subindex] = items[subindex + gap];
@@ -92,41 +97,37 @@ void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDa
 }
 
 template <typename itemsDataType>
-void mergeSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
+void mergeSort(itemsDataType items[], itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
 {
-  if (startIndex < elementsNumber)
+  const unsigned long long leftSize = elementsNumber / 2,
+                           rightSize = elementsNumber - leftSize;
+  
+  itemsDataType left[leftSize],
+                right[rightSize];
+  
+  for (unsigned long long i = 0; i < leftSize; i++)
+    left[i] = items[i];
+  
+  for (unsigned long long i = leftSize; i < elementsNumber; i++)
+    right[i - leftSize] = items[i];
+  
+  if (elementsNumber > 1)
   {
-    const unsigned long long leftSize = (startIndex + elementsNumber) / 2,
-                             rightSize = elementsNumber - leftSize;
+    mergeSort(left, comparisonFunction, leftSize);
+    mergeSort(right, comparisonFunction, rightSize);
+
+    unsigned long long leftIndex = 0,
+                       rightIndex = 0,
+                       arrayIndex = 0;
     
-    mergeSort(items, comparisonFunction, startIndex, leftSize);
-    mergeSort(items, comparisonFunction, leftSize, rightSize);
+    while (leftIndex < leftSize && rightIndex < rightSize)
+      items[arrayIndex++] = comparisonFunction(left[leftIndex], right[rightIndex]) < 0 ? left[leftIndex++] : right[rightIndex++];
 
-    itemsDataType left[leftSize],
-                  right[rightSize];
+    while (leftIndex < leftSize)
+      items[arrayIndex++] = left[leftIndex++];
 
-    for (unsigned long long i = 0; i < leftSize; i++)
-      left[i] = items[i];
-
-    for (unsigned long long i = 0; i < rightSize; i++)
-      right[i] = items[i];
-
-    unsigned long long l = 0,
-                       r = 0,
-                       o = 0;
-
-    while (l < leftSize && r < rightSize)
-    {
-      items[o] = left[l] < right[r] ? left[l] : right[r];
-      (left[l] < right[r] ? l : r)++;
-      o++;
-    }
-
-    for (; l < leftSize; l++, o++)
-      items[o] = left[l];
-
-    for (; r < rightSize; r++, o++)
-      items[o] = left[r];
+    while (rightIndex < rightSize)
+      items[arrayIndex++] = right[rightIndex++];
   }
 }
 #endif
