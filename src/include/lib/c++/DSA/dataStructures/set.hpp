@@ -14,38 +14,38 @@ template
 >
 class set
 {
-  public:
-    typedef set<itemsDataType, sizeDataType, capacityDataType> setSelf;
-    
+  private:
+    typedef dynamicArray<itemsDataType, sizeDataType, capacityDataType> dynamicArraySelf;
+
     typedef void (*forEach_callback)(itemsDataType);
     typedef void (*forEach1_callback)(itemsDataType, sizeDataType);
-    typedef void (*forEach2_callback)(itemsDataType, sizeDataType, setSelf *);
+    typedef void (*forEach2_callback)(itemsDataType, sizeDataType, dynamicArraySelf *);
   
-    typedef setSelf (*filter_predicate)(itemsDataType);
-    typedef setSelf (*filter1_predicate)(itemsDataType, sizeDataType);
-    typedef setSelf (*filter2_predicate)(itemsDataType, sizeDataType, setSelf *);
+    typedef dynamicArraySelf (*filter_predicate)(itemsDataType);
+    typedef dynamicArraySelf (*filter1_predicate)(itemsDataType, sizeDataType);
+    typedef dynamicArraySelf (*filter2_predicate)(itemsDataType, sizeDataType, dynamicArraySelf *);
   
     typedef bool (*logicalPredicate_predicate)(itemsDataType);
     typedef bool (*logicalPredicate1_predicate)(itemsDataType, sizeDataType);
-    typedef bool (*logicalPredicate2_predicate)(itemsDataType, sizeDataType, setSelf *);
+    typedef bool (*logicalPredicate2_predicate)(itemsDataType, sizeDataType, dynamicArraySelf *);
   
     typedef itemsDataType (*valueModification_callback)(itemsDataType);
     typedef itemsDataType (*valueModification1_callback)(itemsDataType, sizeDataType);
-    typedef itemsDataType (*valueModification2_callback)(itemsDataType, sizeDataType, setSelf *);
+    typedef itemsDataType (*valueModification2_callback)(itemsDataType, sizeDataType, dynamicArraySelf *);
   
     template <typename accumulationValueDataType>
     using reduce_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType);
     template <typename accumulationValueDataType>
     using reduce1_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType);
     template <typename accumulationValueDataType>
-    using reduce2_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType, setSelf *);
+    using reduce2_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType, dynamicArraySelf *);
   
-    typedef itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType);
+    typedef bool (*comparisonFunction)(itemsDataType, itemsDataType);
     
     itemsDataType *items = NULL;
     sizeDataType size = 0;
     capacityDataType capacity = 32;
-  
+  public:
     set()
     {
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -127,10 +127,47 @@ class set
       this->items = NULL;
     }
   
-    itemsDataType at(sizeDataType index)
+    inline itemsDataType *getItems() const
     {
-      if (0 <= index && index < this->size)
-        return this->items[index];
+      return this->items;
+    }
+
+    inline sizeDataType getSize() const
+    {
+      return this->size;
+    }
+
+    inline capacityDataType getCapacity() const
+    {
+      return this->capacity;
+    }
+
+    bool setSize(sizeDataType size)
+    {
+      if (size > this->capacity)
+        return 0;
+      
+      this->size = size;
+      return 1;
+    }
+
+    bool setCapacity(capacityDataType capacity)
+    {
+      this->capacity = capacity;
+      this->items = realloc(this->items, sizeof (itemsDataType) * this->capacity);
+
+      if (!this->items)
+        return 0;
+      
+      for (capacityDataType i = this->size; i < this->capacity; i++)
+        this->items = 0;
+      
+      return this->capacity;
+    }
+  
+    inline itemsDataType at(sizeDataType index)
+    {
+      return this->items[index];
     }
     
     bool insert(itemsDataType item, sizeDataType index)
@@ -228,7 +265,7 @@ class set
     
     void forEach(forEach_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left));
     }
     
@@ -246,7 +283,7 @@ class set
     
     void forEach(forEach1_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left), left);
     }
     
@@ -264,7 +301,7 @@ class set
     
     void forEach(forEach2_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left), left, this);
     }
     
@@ -289,7 +326,7 @@ class set
     setSelf filter(filter_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       setSelf filteredSet(0, this->capacity);
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left)))
           filteredSet->push(this->at(left));
       return filteredSet;
@@ -316,7 +353,7 @@ class set
     setSelf filter(filter1_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       setSelf filteredSet;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left))
           filteredSet->push(this->at(left));
       return filteredSet;
@@ -343,7 +380,7 @@ class set
     setSelf filter(filter2_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       setSelf filteredSet;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left, this))
           filteredSet->push(this->at(left));
       return filteredSet;
@@ -368,7 +405,7 @@ class set
     bool every(logicalPredicate_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left));
       return everyCondition;
     }
@@ -392,7 +429,7 @@ class set
     bool every(logicalPredicate1_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left), left);
       return everyCondition;
     }
@@ -416,7 +453,7 @@ class set
     bool every(logicalPredicate2_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left), left, this);
       return everyCondition;
     }
@@ -440,7 +477,7 @@ class set
     bool some(logicalPredicate_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left));
       return someCondition;
     }
@@ -464,7 +501,7 @@ class set
     bool some(logicalPredicate1_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left), left);
       return someCondition;
     }
@@ -488,7 +525,7 @@ class set
     bool some(logicalPredicate2_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left), left, this);
       return someCondition;
     }
@@ -512,7 +549,7 @@ class set
     bool xsome(logicalPredicate_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left));
       return xsomeCondition;
     }
@@ -536,7 +573,7 @@ class set
     bool xsome(logicalPredicate1_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left), left);
       return xsomeCondition;
     }
@@ -560,7 +597,7 @@ class set
     bool xsome(logicalPredicate2_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left), left, this);
       return xsomeCondition;
     }
@@ -584,7 +621,7 @@ class set
     setSelf map(valueModification_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       setSelf mapSet;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left)));
       return mapSet;
     }
@@ -608,7 +645,7 @@ class set
     setSelf map(valueModification1_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       setSelf mapSet;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left), left));
       return mapSet;
     }
@@ -632,7 +669,7 @@ class set
     setSelf map(valueModification2_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       setSelf mapSet;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left), left, this));
       return mapSet;
     }
@@ -656,7 +693,7 @@ class set
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left));
       return accumulationValue;
     }
@@ -680,7 +717,7 @@ class set
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce1_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left), left);
       return accumulationValue;
     }
@@ -704,7 +741,7 @@ class set
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce2_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left), left, this);
       return accumulationValue;
     }
@@ -727,7 +764,7 @@ class set
   
     itemsDataType find(logicalPredicate_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left)))
           return this->at(left);
       return;
@@ -751,7 +788,7 @@ class set
   
     itemsDataType find(logicalPredicate1_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left))
           return this->at(left);
       return;
@@ -775,7 +812,7 @@ class set
   
     itemsDataType find(logicalPredicate2_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left, this))
           return this->at(left);
       return;
@@ -799,7 +836,7 @@ class set
   
     sizeDataType findIndex(logicalPredicate_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left)))
           return left;
       return;
@@ -823,7 +860,7 @@ class set
   
     sizeDataType findIndex(logicalPredicate1_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left))
           return left;
       return;
@@ -847,7 +884,7 @@ class set
   
     sizeDataType findIndex(logicalPredicate2_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left, this))
           return left;
       return;
@@ -855,7 +892,7 @@ class set
     
     void sort(comparisonFunction comparison, sizeDataType left, sizeDataType right)
     {
-      if (0 <= left && left < right && right <= this->size)
+      if (0 <= left && left < right && right < this->size)
       {
         sizeDataType i = left - 1;
         itemsDataType tmp;
@@ -910,7 +947,7 @@ class set
     
     void reverse(sizeDataType left, sizeDataType right)
     {
-      for (;0 <= left && left < right / 2 && right <= this->size; left++)
+      for (;0 <= left && left < right / 2 && right < this->size; left++)
       {
         itemsDataType tmp = this->at(left);
         this->items[left] = this->items[this->size - left - 1];
@@ -932,7 +969,7 @@ class set
     
     void copy(setSelf *sourceSet, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size && right <= sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < this->size && right <= sourceSet->size; left++)
         this->items[left] = sourceSet->at(left);
     }
     
@@ -1071,7 +1108,7 @@ class set
     setSelf discrimate(setSelf *sourceSet, sizeDataType left, sizeDataType right)
     {
       setSelf returnSet;
-      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right <= this->size; thisIndex++)
+      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
         for (; 0 <= left && left < right && right <= sourceSet->size; sourceIndex++)
           if (sourceSet->at(left) == this->at(thisIndex))
             returnSet.push(sourceSet->at(sourceIndex));
@@ -1084,6 +1121,77 @@ class set
             j++;
       
       return returnSet;
+    }
+
+    set<sizeDataType, sizeDataType, capacityDataType>
+    search(setSelf *sourceSet)
+    {
+      set<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceSet->getSize(), sizeof (sizeDataType));
+      for
+      (
+        sizeDataType position = 1,
+                     candidate = 0;
+        position < sourceSet->size;
+      )
+      {
+        if (sourceSet->at(position) == sourceSet->at(candidate))
+        {
+          candidate++;
+          longestPrefixSuffixTable[position] = candidate;
+          position++;
+        }
+        else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
+        {
+          longestPrefixSuffixTable[position] = 0;
+          position++;
+        }
+      }
+
+      for
+      (
+        sizeDataType thisIndex = 0,
+                     sourceIndex = 0;
+        thisIndex < this->size;
+      )
+      {
+        if (this->at(thisIndex) == sourceSet->at(sourceIndex))
+        {
+          thisIndex++;
+          sourceIndex++;
+          if (sourceIndex == sourceSet->size)
+          {
+            occurences.push(thisIndex - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
+        }
+        else if (sourceIndex)
+          sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+        else
+          thisIndex++;
+      }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
+
+      return occurences;
+    }
+
+    set<setSelf, sizeDataType, capacityDataType>
+    split(setSelf *sourceSet)
+    {
+      set<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceSet);      
+      set<setSelf, sizeDataType, capacityDataType> splitArray(occurences.getSize());
+      sizeDataType save = 0;
+      for (sizeDataType i = 0; i < occurences.getSize(); i++)
+      {
+        for (;save < occurences.at(i); save++)
+          splitArray.at(i).push(this->at(save));
+        save = occurences.at(i) + sourceSet->size;
+      }
+      return splitArray;
     }
 };
 #endif

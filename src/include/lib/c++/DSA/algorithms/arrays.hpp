@@ -222,7 +222,7 @@ void sort(itemsDataType *array, itemsDataType(*comparisonFunction)(itemsDataType
   }
 }
 template <typename itemsDataType,typename sizeDataType = unsigned long long>
-inline void sort(itemsDataType* array, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), sizeDataType size)
+inline void sort(itemsDataType* array, bool (*comparisonFunction)(itemsDataType, itemsDataType), sizeDataType size)
 {
   sort<itemsDataType, sizeDataType>(array, comparisonFunction, 0, size);
 }

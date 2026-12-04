@@ -19,10 +19,6 @@ requires unsignedNumber<sizeDataType> && unsignedNumber<capacityDataType>
 class dynamicArray
 {
   private:
-    itemsDataType *items = NULL;
-    sizeDataType size = 0;
-    capacityDataType capacity = 32;
-  public:
     typedef dynamicArray<itemsDataType, sizeDataType, capacityDataType> dynamicArraySelf;
 
     typedef void (*forEach_callback)(itemsDataType);
@@ -48,8 +44,12 @@ class dynamicArray
     template <typename accumulationValueDataType>
     using reduce2_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType, dynamicArraySelf *);
   
-    typedef itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType);
-  
+    typedef bool (*comparisonFunction)(itemsDataType, itemsDataType);
+    
+    itemsDataType *items = NULL;
+    sizeDataType size = 0;
+    capacityDataType capacity = 32;
+  public:
     dynamicArray()
     {
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -229,7 +229,7 @@ class dynamicArray
     
     void forEach(forEach_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left));
     }
     
@@ -247,7 +247,7 @@ class dynamicArray
     
     void forEach(forEach1_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left), left);
     }
     
@@ -265,7 +265,7 @@ class dynamicArray
     
     void forEach(forEach2_callback forEachFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         forEachFunction(this->at(left), left, this);
     }
 
@@ -290,7 +290,7 @@ class dynamicArray
     dynamicArraySelf filter(filter_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf filteredDynamicArray(0, this->capacity);
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left)))
           filteredDynamicArray->push(this->at(left));
       return filteredDynamicArray;
@@ -317,7 +317,7 @@ class dynamicArray
     dynamicArraySelf filter(filter1_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf filteredDynamicArray;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left))
           filteredDynamicArray->push(this->at(left));
       return filteredDynamicArray;
@@ -344,7 +344,7 @@ class dynamicArray
     dynamicArraySelf filter(filter2_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf filteredDynamicArray;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left, this))
           filteredDynamicArray->push(this->at(left));
       return filteredDynamicArray;
@@ -369,7 +369,7 @@ class dynamicArray
     bool every(logicalPredicate_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left));
       return everyCondition;
     }
@@ -393,7 +393,7 @@ class dynamicArray
     bool every(logicalPredicate1_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left), left);
       return everyCondition;
     }
@@ -417,7 +417,7 @@ class dynamicArray
     bool every(logicalPredicate2_predicate everyFunction, sizeDataType left, sizeDataType right)
     {
       bool everyCondition = 1;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         everyCondition &= everyFunction(this->at(left), left, this);
       return everyCondition;
     }
@@ -441,7 +441,7 @@ class dynamicArray
     bool some(logicalPredicate_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left));
       return someCondition;
     }
@@ -465,7 +465,7 @@ class dynamicArray
     bool some(logicalPredicate1_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left), left);
       return someCondition;
     }
@@ -489,7 +489,7 @@ class dynamicArray
     bool some(logicalPredicate2_predicate someFunction, sizeDataType left, sizeDataType right)
     {
       bool someCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         someCondition |= someFunction(this->at(left), left, this);
       return someCondition;
     }
@@ -513,7 +513,7 @@ class dynamicArray
     bool xsome(logicalPredicate_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left));
       return xsomeCondition;
     }
@@ -537,7 +537,7 @@ class dynamicArray
     bool xsome(logicalPredicate1_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left), left);
       return xsomeCondition;
     }
@@ -561,7 +561,7 @@ class dynamicArray
     bool xsome(logicalPredicate2_predicate xsomeFunction, sizeDataType left, sizeDataType right)
     {
       bool xsomeCondition = 0;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         xsomeCondition ^= xsomeFunction(this->at(left), left, this);
       return xsomeCondition;
     }
@@ -585,7 +585,7 @@ class dynamicArray
     dynamicArraySelf map(valueModification_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf mapDynamicArray;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapDynamicArray->push(mapFunction(this->at(left)));
       return mapDynamicArray;
     }
@@ -609,7 +609,7 @@ class dynamicArray
     dynamicArraySelf map(valueModification1_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf mapDynamicArray;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapDynamicArray->push(mapFunction(this->at(left), left));
       return mapDynamicArray;
     }
@@ -633,7 +633,7 @@ class dynamicArray
     dynamicArraySelf map(valueModification2_callback mapFunction, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf mapDynamicArray;
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         mapDynamicArray->push(mapFunction(this->at(left), left, this));
       return mapDynamicArray;
     }
@@ -657,7 +657,7 @@ class dynamicArray
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left));
       return accumulationValue;
     }
@@ -681,7 +681,7 @@ class dynamicArray
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce1_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left), left);
       return accumulationValue;
     }
@@ -705,7 +705,7 @@ class dynamicArray
     template <typename accumulationValueDataType>
     accumulationValueDataType reduce(reduce2_callback<accumulationValueDataType> reductionFunction, sizeDataType left, sizeDataType right, accumulationValueDataType accumulationValue)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         accumulationValue = reductionFunction(this->at(left), left, this);
       return accumulationValue;
     }
@@ -728,7 +728,7 @@ class dynamicArray
   
     itemsDataType find(logicalPredicate_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left)))
           return this->at(left);
       return;
@@ -752,7 +752,7 @@ class dynamicArray
   
     itemsDataType find(logicalPredicate1_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left))
           return this->at(left);
       return;
@@ -776,7 +776,7 @@ class dynamicArray
   
     itemsDataType find(logicalPredicate2_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left, this))
           return this->at(left);
       return;
@@ -800,7 +800,7 @@ class dynamicArray
   
     sizeDataType findIndex(logicalPredicate_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left)))
           return left;
       return;
@@ -824,7 +824,7 @@ class dynamicArray
   
     sizeDataType findIndex(logicalPredicate1_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left))
           return left;
       return;
@@ -848,7 +848,7 @@ class dynamicArray
   
     sizeDataType findIndex(logicalPredicate2_predicate searchFunction, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size; left++)
+      for (; 0 <= left && left < right && right < this->size; left++)
         if (searchFunction(this->at(left), left, this))
           return left;
       return;
@@ -856,13 +856,13 @@ class dynamicArray
     
     void sort(comparisonFunction comparison, sizeDataType left, sizeDataType right)
     {
-      if (0 <= left && left < right && right <= this->size)
+      if (0 <= left && left < right && right < this->size)
       {
         sizeDataType i = left - 1;
         itemsDataType tmp;
         for (; left < right; left++)
         {
-          if (comparison(this->at(left), this->at(right - 1)))
+          if (comparison(this->at(left), this->at(right)))
           {
             i++;
             tmp = this->at(i);
@@ -872,16 +872,16 @@ class dynamicArray
         }
         i++;
         tmp = this->at(i);
-        this->items[i] = this->at(right - 1);
-        this->at(right - 1) = tmp;
-        this->sort(comparison, 0, i - 1);
+        this->items[i] = this->at(right);
+        this->items[right] = tmp;
+        this->sort(comparison, left, i - 1);
         this->sort(comparison, i + 1, right);
       }
     }
     
     inline void sort(comparisonFunction comparison, sizeDataType size)
     {
-      this->sort(comparison, 0, size);
+      this->sort(comparison, 0, size - 1);
     }
     
     inline void sort(comparisonFunction comparison)
@@ -911,7 +911,7 @@ class dynamicArray
     
     void reverse(sizeDataType left, sizeDataType right)
     {
-      for (;0 <= left && left < right / 2 && right <= this->size; left++)
+      for (;0 <= left && left < right / 2 && right < this->size; left++)
       {
         itemsDataType tmp = this->at(left);
         this->items[left] = this->items[this->size - left - 1];
@@ -951,7 +951,7 @@ class dynamicArray
     
     void copy(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= this->size && right <= sourceDynamicArray->size; left++)
+      for (; 0 <= left && left < right && right < this->size && right <= sourceDynamicArray->size; left++)
         this->items[left] = sourceDynamicArray->at(left);
     }
     
@@ -1039,7 +1039,7 @@ class dynamicArray
     dynamicArraySelf intersect(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf returnDynamicArray;
-      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right <= this->size; thisIndex++)
+      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
         for (; 0 <= left && left < right && right <= sourceDynamicArray->size; left++)
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));
@@ -1093,7 +1093,7 @@ class dynamicArray
     dynamicArraySelf discrimate(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
       dynamicArraySelf returnDynamicArray;
-      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right <= this->size; thisIndex++)
+      for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
         for (; 0 <= left && left < right && right <= sourceDynamicArray->size; left++)
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));

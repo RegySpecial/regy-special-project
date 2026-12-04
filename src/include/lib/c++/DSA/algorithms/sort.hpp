@@ -26,10 +26,10 @@ extern "C" {
 }
 #endif
 template <typename itemsDataType>
-void bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void bubbleSort(itemsDataType *items, bool (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long endIndex)
 {
-  for (unsigned long long index = 0; index < elementsNumber - 1; index++)
-    for (unsigned long long subindex = index + 1; subindex < elementsNumber; subindex++)
+  for (unsigned long long index = 0; index < endIndex - 1; index++)
+    for (unsigned long long subindex = index + 1; subindex < endIndex; subindex++)
       if (comparisonFunction(items[index], items[subindex]))
       {
         itemsDataType tmp = items[index];
@@ -39,56 +39,50 @@ void bubbleSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsD
 }
 
 template <typename itemsDataType>
-void selectionSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void selectionSort(itemsDataType *items, bool (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long endIndex)
 {
-  for (unsigned long long index = 0; index < elementsNumber - 1; index++)
+  for (unsigned long long index = 0; index < endIndex - 1; index++)
   {
     unsigned long long minOrMax = index + 1;
-    for (; minOrMax < elementsNumber; minOrMax++)
-    {
+    for (; minOrMax < endIndex; minOrMax++)
       if (comparisonFunction(items[index], items[minOrMax]))
-      {
-        itemsDataType tmp = items[index];
-        items[index] = items[minOrMax];
-        items[minOrMax] = tmp;
-      }
-    }
+        minOrMax = index;
+    itemsDataType tmp = items[index];
+    items[index] = items[minOrMax];
+    items[minOrMax] = tmp;
   }
 }
 
 template <typename itemsDataType>
-void quickSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long elementsNumber)
-{
-  unsigned long long i = startIndex - 1;
-  itemsDataType tmp;
-  
-  if (0 <= startIndex && startIndex < elementsNumber)
+void quickSort(itemsDataType *items, bool (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long startIndex, unsigned long long endIndex)
+{ 
+  if (startIndex < endIndex)
   {
-    for (; startIndex < elementsNumber; startIndex++)
-    {
-      if (comparisonFunction(items[startIndex], items[elementsNumber - 1]) < 0)
+    unsigned long long i = startIndex - 1;
+    itemsDataType tmp;
+    for (unsigned long long j = startIndex; j < endIndex; j++)
+      if (comparisonFunction(items[j], items[endIndex]))
       {
         i++;
         tmp = items[i];
-        items[i] = items[startIndex];
-        items[startIndex] = tmp;
+        items[i] = items[j];
+        items[j] = tmp;
       }
-    }
     i++;
     tmp = items[i];
-    items[i] = items[elementsNumber - 1];
-    items[elementsNumber - 1] = tmp;
-    quickSort(items, 0, i - 1);
-    quickSort(items, i, elementsNumber);
+    items[i] = items[endIndex];
+    items[endIndex] = tmp;
+    quickSort(items, comparisonFunction, startIndex, i - 1);
+    quickSort(items, comparisonFunction, i + 1, endIndex);
   }
 }
 
 template <typename itemsDataType>
-void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void shellSort(itemsDataType *items, bool (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long endIndex)
 {
-  for (unsigned long long gap = elementsNumber / 2; gap > 0; gap /= 2)
-    for (unsigned long long index = gap; index < elementsNumber; index++)
-      for (unsigned long long subindex = index - gap; subindex >= 0 && comparisonFunction(items[subindex], items[subindex + gap]) < 0; subindex -= gap)
+  for (unsigned long long gap = endIndex / 2; gap > 0; gap /= 2)
+    for (unsigned long long index = gap; index < endIndex; index++)
+      for (unsigned long long subindex = index - gap; subindex >= 0 && comparisonFunction(items[subindex], items[subindex + gap]); subindex -= gap)
       {
         itemsDataType tmp = items[subindex];
         items[subindex] = items[subindex + gap];
@@ -97,10 +91,10 @@ void shellSort(itemsDataType *items, itemsDataType (*comparisonFunction)(itemsDa
 }
 
 template <typename itemsDataType>
-void mergeSort(itemsDataType items[], itemsDataType (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long elementsNumber)
+void mergeSort(itemsDataType items[], bool (*comparisonFunction)(itemsDataType, itemsDataType), unsigned long long endIndex)
 {
-  const unsigned long long leftSize = elementsNumber / 2,
-                           rightSize = elementsNumber - leftSize;
+  const unsigned long long leftSize = endIndex / 2,
+                           rightSize = endIndex - leftSize;
   
   itemsDataType left[leftSize],
                 right[rightSize];
@@ -108,10 +102,10 @@ void mergeSort(itemsDataType items[], itemsDataType (*comparisonFunction)(itemsD
   for (unsigned long long i = 0; i < leftSize; i++)
     left[i] = items[i];
   
-  for (unsigned long long i = leftSize; i < elementsNumber; i++)
+  for (unsigned long long i = leftSize; i < endIndex; i++)
     right[i - leftSize] = items[i];
   
-  if (elementsNumber > 1)
+  if (endIndex > 1)
   {
     mergeSort(left, comparisonFunction, leftSize);
     mergeSort(right, comparisonFunction, rightSize);
@@ -121,7 +115,7 @@ void mergeSort(itemsDataType items[], itemsDataType (*comparisonFunction)(itemsD
                        arrayIndex = 0;
     
     while (leftIndex < leftSize && rightIndex < rightSize)
-      items[arrayIndex++] = comparisonFunction(left[leftIndex], right[rightIndex]) < 0 ? left[leftIndex++] : right[rightIndex++];
+      items[arrayIndex++] = comparisonFunction(left[leftIndex], right[rightIndex]) ? left[leftIndex++] : right[rightIndex++];
 
     while (leftIndex < leftSize)
       items[arrayIndex++] = left[leftIndex++];
