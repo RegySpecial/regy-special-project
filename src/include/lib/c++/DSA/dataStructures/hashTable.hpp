@@ -41,7 +41,6 @@ class hashTable
     hashTable()
     {
       this->items = (hashTableItem<keyDataType, valueDataType> **) calloc(this->capacity, sizeof (hashTableItem<keyDataType, valueDataType> *));
-      (*this->items)->key
     }
 
     hashTable(capacityDataType capacity)

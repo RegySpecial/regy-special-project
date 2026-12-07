@@ -55,6 +55,8 @@ class set
   
     set(capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
       if (!this->items)
@@ -63,6 +65,8 @@ class set
   
     set(itemsDataType *items, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->size = this->capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -86,6 +90,8 @@ class set
     
     set(sizeDataType size, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->size = size;
       this->capacity = capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -98,6 +104,8 @@ class set
     
     set(itemsDataType *items, sizeDataType size, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->size = size;
       this->items = (itemsDataType *) calloc(this->capacity,sizeof (itemsDataType));
@@ -147,22 +155,41 @@ class set
       if (size > this->capacity)
         return 0;
       
+      for (sizeDataType i = size ; i < this->size; i++)
+        this->items[i] = 0;
+
       this->size = size;
       return 1;
     }
-
+    
     bool setCapacity(capacityDataType capacity)
     {
-      this->capacity = capacity;
-      this->items = realloc(this->items, sizeof (itemsDataType) * this->capacity);
-
-      if (!this->items)
+      if (!capacity)
         return 0;
       
-      for (capacityDataType i = this->size; i < this->capacity; i++)
-        this->items = 0;
+      this->items = realloc(this->items, sizeof (itemsDataType) * capacity);
+
+      if (!this->items)
+      {
+        itemsDataType *oldItems = this->items;
+        this->items = calloc(capacity, sizeof (itemsDataType));
+
+        if (!this->items)
+          return 0;
+        
+        for (capacityDataType i = 0; i < capacity; i++)
+          this->items[i] = oldItems[i];
+        
+        free(oldItems);
+        oldItems = nullptr;
+      }
+
+      for (capacityDataType i = capacity - 1; i > this->capacity; i--)
+        this->items[i] = 0;
       
-      return this->capacity;
+      this->capacity = capacity;
+      
+      return 1;
     }
   
     inline itemsDataType at(sizeDataType index)
@@ -969,7 +996,7 @@ class set
     
     void copy(setSelf *sourceSet, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right < this->size && right <= sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < this->size && right < sourceSet->size; left++)
         this->items[left] = sourceSet->at(left);
     }
     
@@ -1011,7 +1038,7 @@ class set
     {
       setSelf returnSet(this->items, this->size, this->capacity);
 
-      for (; 0 <= left && left < right && right <= sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < sourceSet->size; left++)
       {
         bool itemIsNotInTheSet = 1;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
@@ -1062,7 +1089,7 @@ class set
     {
       setSelf returnSet;
 
-      for (; 0 <= left && left < right && right <= sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < sourceSet->size; left++)
       {
         bool itemIsInTheSet = 0;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
@@ -1109,7 +1136,7 @@ class set
     {
       setSelf returnSet;
       for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
-        for (; 0 <= left && left < right && right <= sourceSet->size; sourceIndex++)
+        for (; 0 <= left && left < right && right < sourceSet->size; sourceIndex++)
           if (sourceSet->at(left) == this->at(thisIndex))
             returnSet.push(sourceSet->at(sourceIndex));
   

@@ -46,7 +46,7 @@ class dynamicArray
   
     typedef bool (*comparisonFunction)(itemsDataType, itemsDataType);
     
-    itemsDataType *items = NULL;
+    itemsDataType *items;
     sizeDataType size = 0;
     capacityDataType capacity = 32;
   public:
@@ -59,6 +59,8 @@ class dynamicArray
   
     dynamicArray(capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
       if (!this->items)
@@ -67,6 +69,8 @@ class dynamicArray
   
     dynamicArray(itemsDataType *items, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->size = this->capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -78,6 +82,8 @@ class dynamicArray
     
     dynamicArray(sizeDataType size, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->size = size;
       this->capacity = capacity;
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
@@ -87,6 +93,8 @@ class dynamicArray
     
     dynamicArray(itemsDataType *items, sizeDataType size, capacityDataType capacity)
     {
+      if (!capacity)
+        return;
       this->capacity = capacity;
       this->size = size;
       this->items = (itemsDataType *) calloc(this->capacity,sizeof (itemsDataType));
@@ -124,22 +132,41 @@ class dynamicArray
       if (size > this->capacity)
         return 0;
       
+      for (sizeDataType i = size ; i < this->size; i++)
+        this->items[i] = 0;
+
       this->size = size;
       return 1;
     }
-
+    
     bool setCapacity(capacityDataType capacity)
     {
-      this->capacity = capacity;
-      this->items = realloc(this->items, sizeof (itemsDataType) * this->capacity);
-
-      if (!this->items)
+      if (!capacity)
         return 0;
       
-      for (capacityDataType i = this->size; i < this->capacity; i++)
-        this->items = 0;
+      this->items = realloc(this->items, sizeof (itemsDataType) * capacity);
+
+      if (!this->items)
+      {
+        itemsDataType *oldItems = this->items;
+        this->items = calloc(capacity, sizeof (itemsDataType));
+
+        if (!this->items)
+          return 0;
+        
+        for (capacityDataType i = 0; i < capacity; i++)
+          this->items[i] = oldItems[i];
+        
+        free(oldItems);
+        oldItems = nullptr;
+      }
+
+      for (capacityDataType i = capacity - 1; i > this->capacity; i--)
+        this->items[i] = 0;
       
-      return this->capacity;
+      this->capacity = capacity;
+      
+      return 1;
     }
   
     inline itemsDataType at(sizeDataType index)
@@ -933,7 +960,7 @@ class dynamicArray
     
     void merge(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right <= sourceDynamicArray->size; left++)
+      for (; 0 <= left && left < right && right < sourceDynamicArray->size; left++)
         this->push(sourceDynamicArray->at(left));
     }
     
@@ -951,7 +978,7 @@ class dynamicArray
     
     void copy(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right < this->size && right <= sourceDynamicArray->size; left++)
+      for (; 0 <= left && left < right && right < this->size && right < sourceDynamicArray->size; left++)
         this->items[left] = sourceDynamicArray->at(left);
     }
     
@@ -1040,7 +1067,7 @@ class dynamicArray
     {
       dynamicArraySelf returnDynamicArray;
       for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
-        for (; 0 <= left && left < right && right <= sourceDynamicArray->size; left++)
+        for (; 0 <= left && left < right && right < sourceDynamicArray->size; left++)
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));
   
@@ -1094,7 +1121,7 @@ class dynamicArray
     {
       dynamicArraySelf returnDynamicArray;
       for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
-        for (; 0 <= left && left < right && right <= sourceDynamicArray->size; left++)
+        for (; 0 <= left && left < right && right < sourceDynamicArray->size; left++)
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));
   
