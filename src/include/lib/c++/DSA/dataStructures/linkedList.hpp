@@ -235,7 +235,7 @@ public:
   {
     linkedList filterLinkedList;
     this->forEach([&](dataType element,unsigned int index)
-{
+    {
       if(filterFunction(element,index)>0)filterLinkedList.add(head->value,nodeIndex);
     });
   }
