@@ -6,12 +6,16 @@
 *@date (First version [Linux/Parrot OS]) 2026 March 7th Saturday, 16:12:08
 *@license GNU General Public License to stop private corporation to not share source code
 */
+#include <stdlib.h>
+#include "../../typeConstraints/primitive.hpp"
+
 template
 <
   typename itemsDataType,
   typename sizeDataType = unsigned long long,
   typename capacityDataType = unsigned long long
 >
+requires unsignedNumber<sizeDataType> && unsignedNumber<capacityDataType>
 class set
 {
   private:

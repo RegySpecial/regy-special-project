@@ -7,7 +7,7 @@
 *@license GNU General Public License to stop private corporation to not share source code
 */
 #include <stdlib.h>
-#include "../../concepts.hpp"
+#include "../../typeConstraints/primitive.hpp"
 
 template
 <

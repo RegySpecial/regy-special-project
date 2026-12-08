@@ -1,8 +1,21 @@
 <!doctype html>
 
+<!--php reimplementation of "README.md" github repository file-->
 <html>
+  <head>
+    <title>github/Regy Special/regy-special-project/README.php</title>
+    <meta name="author" content="Regy Special">
+    <meta name="description" content="php reimplementation of \"README.md\" github repository file">
+    <meta name="keyword" content="regy-special-project">
+    <meta charset="UTF-8">
+    <meta name="application-name" content="github/Regy special/regy-special-project/README.php">i
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
   <body>
     <h1>Regy Special Project</h1>
+    <hr>
+    <h2>Autore: Regy Special</h2>
+    <h2>Data di creazione del progetto: lunedì 18 novembre 2024 14:25</h2>
     <hr>
     <h2>Prefazione:</h2>
     <hr>
