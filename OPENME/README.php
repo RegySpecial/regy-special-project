@@ -8,8 +8,9 @@
     <meta name="description" content="php reimplementation of \"README.md\" github repository file">
     <meta name="keyword" content="regy-special-project">
     <meta charset="UTF-8">
-    <meta name="application-name" content="github/Regy special/regy-special-project/README.php">i
+    <meta name="application-name" content="github/Regy special/regy-special-project/README.php">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="README.css">
   </head>
   <body>
     <h1>Regy Special Project</h1>
