@@ -3,21 +3,21 @@
 template <typename dataType>
 concept logicNotOverloading = requires (dataType a)
 {
-    a.operator!;
+  operator!(a);
 };
 
-template <typename dataType>
-concept logicAndOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept logicAndOverloading = requires (targetDataType a, parameterDataType b)
 {
-    a.operator&&;
+  a.operator&&(b);
 };
 
-template <typename dataType>
-concept logicOrOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept logicOrOverloading = requires (targetDataType a, parameterDataType b)
 {
-    a.operator||;
+  a.operator||(b);
 };
 
-template <typename dataType>
-concept logicOverloading = logicNotOverloading<dataType> || logicAndOverloading<dataType> || logicOrOverloading<dataType>;
+template <typename targetDataType, typename parameterDataType>
+concept logicOverloading = logicNotOverloading<targetDataType> || logicAndOverloading<targetDataType, parameterDataType> || logicOrOverloading<targetDataType, parameterDataType>;
 #endif

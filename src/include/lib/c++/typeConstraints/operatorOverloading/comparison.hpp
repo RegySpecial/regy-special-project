@@ -1,50 +1,50 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_comparisonHpp
 #define lib_cpp_typeConstraints_operatorOverloading_comparisonHpp
-template <typename dataType>
-concept equalityOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept equalityOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator==;
+  a.operator==(b);
 };
 
-template <typename dataType>
-concept inequalityOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept inequalityOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator!=;
+  a.operator!=(b);
 };
 
-template <typename dataType>
-concept lowerOrEqualOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept lowerOrEqualOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator<=;
+  a.operator<=(b);
 };
 
-template <typename dataType>
-concept greaterOrEqualOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept greaterOrEqualOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator>=;
+  a.operator>=(b);
 };
 
-template <typename dataType>
-concept lowerOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept lowerOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator<;
+  a.operator<(b);
 };
 
-template <typename dataType>
-concept greaterOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept greaterOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator>;
+  a.operator>(b);
 };
 
-template <typename dataType>
-concept comparisonOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept spaceshipOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator<=>;
+  a.operator<=>(b);
 };
 
-template <typename dataType>
-concept relationshipOverloading = equalityOverloading<dataType> || inequalityOverloading<dataType> ||
-                                  lowerOverloading<dataType> || greaterOverloading<dataType> ||
-                                  lowerOrEqualOverloading<dataType> || greaterOrEqualOverloading<dataType> ||
-                                  comparisonOverloading<dataType>;
+template <typename targetDataType, typename parameterDataType>
+concept relationshipOverloading = equalityOverloading<targetDataType, parameterDataType> || inequalityOverloading<targetDataType, parameterDataType> ||
+                                  lowerOverloading<targetDataType, parameterDataType> || greaterOverloading<targetDataType, parameterDataType> ||
+                                  lowerOrEqualOverloading<targetDataType, parameterDataType> || greaterOrEqualOverloading<targetDataType, parameterDataType> ||
+                                  spaceshipOverloading<targetDataType, parameterDataType>;
 #endif

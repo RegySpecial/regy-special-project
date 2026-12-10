@@ -16,7 +16,7 @@ screen::screen()
     return;
   }
 
-	Screen *screenDataStructure = XDefaultScreenOfDisplay(display);
+  Screen *screenDataStructure = XDefaultScreenOfDisplay(display);
 
   if (!screenDataStructure)
   {
@@ -35,7 +35,7 @@ screen::screen()
   this->identifier = XDefaultScreen(display);
   this->depth = XDefaultDepthOfScreen(screenDataStructure);
   for (unsigned long long i = 0; i < screenDataStructure->ndepths; i++)
-	  this->availableDepths.push(screenDataStructure->depths[i].depth);
+    this->availableDepths.push(screenDataStructure->depths[i].depth);
   
   #ifdef WaylandEnabled
   wl_display_disconnect

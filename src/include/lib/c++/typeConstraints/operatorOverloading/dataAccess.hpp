@@ -1,30 +1,26 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_dataAccessHpp
 #define lib_cpp_typeConstraints_operatorOverloading_dataAccessHpp
-template <typename dataType>
-concept functionCallOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept functionCallOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-    a.operator();
+  a.operator()(b...);
 };
 
 template <typename dataType>
 concept arrowOverloading = requires (dataType a)
 {
-    a.operator->;
+  a.operator->();
 };
 
-template <typename dataType>
-concept arrowAndDeferenceOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept arrowAndDeferenceOverloading = requires (targetDataType a, parameterDataType b)
 {
-    a.operator->*;
+  a.operator->*(b);
 };
 
-template <typename dataType>
-concept indexOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept indexOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-    a.operator[];
+  a.operator[](b...);
 };
-
-template <typename dataType>
-concept dataAccessOverloading = functionCallOverloading<dataType> || arrowOverloading<dataType> ||
-                                arrowAndDeferenceOverloading<dataType> || indexOverloading<dataType>;
 #endif

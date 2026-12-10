@@ -1,13 +1,13 @@
 #ifndef setsHpp
 #define setsHpp
 /*
-*@description Header file where is defined the dynamic array data structure class of the dynamic array data structure library
+*@description Header file where is defined the dynamic Set data structure class of the dynamic Set data structure library
 *@author Regy Special
 *@date (First version [Linux/Parrot OS]) 2026 March 7th Saturday, 16:12:08
 *@license GNU General Public License to stop private corporation to not share source code
 */
 #include <stdlib.h>
-#include "../../typeConstraints/primitive.hpp"
+#include "../../typeConstraints/numbers.hpp"
 
 template
 <
@@ -16,33 +16,33 @@ template
   typename capacityDataType = unsigned long long
 >
 requires unsignedNumber<sizeDataType> && unsignedNumber<capacityDataType>
-class set
+class dynamicSet
 {
   private:
-    typedef dynamicArray<itemsDataType, sizeDataType, capacityDataType> dynamicArraySelf;
+    typedef dynamicSet<itemsDataType, sizeDataType, capacityDataType> dynamicSetSelf;
 
     typedef void (*forEach_callback)(itemsDataType);
     typedef void (*forEach1_callback)(itemsDataType, sizeDataType);
-    typedef void (*forEach2_callback)(itemsDataType, sizeDataType, dynamicArraySelf *);
+    typedef void (*forEach2_callback)(itemsDataType, sizeDataType, dynamicSetSelf *);
   
-    typedef dynamicArraySelf (*filter_predicate)(itemsDataType);
-    typedef dynamicArraySelf (*filter1_predicate)(itemsDataType, sizeDataType);
-    typedef dynamicArraySelf (*filter2_predicate)(itemsDataType, sizeDataType, dynamicArraySelf *);
+    typedef dynamicSetSelf (*filter_predicate)(itemsDataType);
+    typedef dynamicSetSelf (*filter1_predicate)(itemsDataType, sizeDataType);
+    typedef dynamicSetSelf (*filter2_predicate)(itemsDataType, sizeDataType, dynamicSetSelf *);
   
     typedef bool (*logicalPredicate_predicate)(itemsDataType);
     typedef bool (*logicalPredicate1_predicate)(itemsDataType, sizeDataType);
-    typedef bool (*logicalPredicate2_predicate)(itemsDataType, sizeDataType, dynamicArraySelf *);
+    typedef bool (*logicalPredicate2_predicate)(itemsDataType, sizeDataType, dynamicSetSelf *);
   
     typedef itemsDataType (*valueModification_callback)(itemsDataType);
     typedef itemsDataType (*valueModification1_callback)(itemsDataType, sizeDataType);
-    typedef itemsDataType (*valueModification2_callback)(itemsDataType, sizeDataType, dynamicArraySelf *);
+    typedef itemsDataType (*valueModification2_callback)(itemsDataType, sizeDataType, dynamicSetSelf *);
   
     template <typename accumulationValueDataType>
     using reduce_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType);
     template <typename accumulationValueDataType>
     using reduce1_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType);
     template <typename accumulationValueDataType>
-    using reduce2_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType, dynamicArraySelf *);
+    using reduce2_callback = accumulationValueDataType (*)(accumulationValueDataType, itemsDataType, sizeDataType, dynamicSetSelf *);
   
     typedef bool (*comparisonFunction)(itemsDataType, itemsDataType);
     
@@ -50,14 +50,14 @@ class set
     sizeDataType size = 0;
     capacityDataType capacity = 32;
   public:
-    set()
+    dynamicSet()
     {
       this->items = (itemsDataType *) calloc(this->capacity, sizeof (itemsDataType));
       if (!this->items)
         return;
     }
   
-    set(capacityDataType capacity)
+    dynamicSet(capacityDataType capacity)
     {
       if (!capacity)
         return;
@@ -67,7 +67,7 @@ class set
         return;
     }
   
-    set(itemsDataType *items, capacityDataType capacity)
+    dynamicSet(itemsDataType *items, capacityDataType capacity)
     {
       if (!capacity)
         return;
@@ -92,7 +92,7 @@ class set
             j++;
     }
     
-    set(sizeDataType size, capacityDataType capacity)
+    dynamicSet(sizeDataType size, capacityDataType capacity)
     {
       if (!capacity)
         return;
@@ -106,7 +106,7 @@ class set
         this->items[i] = i;
     }
     
-    set(itemsDataType *items, sizeDataType size, capacityDataType capacity)
+    dynamicSet(itemsDataType *items, sizeDataType size, capacityDataType capacity)
     {
       if (!capacity)
         return;
@@ -131,7 +131,7 @@ class set
             j++;
     }
     
-    ~set()
+    ~dynamicSet()
     {
       this->capacity = 0;
       this->size = 0;
@@ -336,81 +336,81 @@ class set
         forEachFunction(this->at(left), left, this);
     }
     
-    setSelf filter(filter_predicate filterFunction)
+    dynamicSetSelf filter(filter_predicate filterFunction)
     {
-      setSelf filteredSet(0, this->capacity);
+      dynamicSetSelf filteredSet(0, this->capacity);
       for (sizeDataType index = 0; index < this->size; index++)
         if (filterFunction(this->at(index)))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter_predicate filterFunction, sizeDataType size)
+    dynamicSetSelf filter(filter_predicate filterFunction, sizeDataType size)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         if (filterFunction(this->at(index)))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter_predicate filterFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf filter(filter_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf filteredSet(0, this->capacity);
+      dynamicSetSelf filteredSet(0, this->capacity);
       for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left)))
           filteredSet->push(this->at(left));
       return filteredSet;
     }
     
-    setSelf filter(filter1_predicate filterFunction)
+    dynamicSetSelf filter(filter1_predicate filterFunction)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (sizeDataType index = 0; index < this->size; index++)
         if (filterFunction(this->at(index), index))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter1_predicate filterFunction, sizeDataType size)
+    dynamicSetSelf filter(filter1_predicate filterFunction, sizeDataType size)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         if (filterFunction(this->at(index), index))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter1_predicate filterFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf filter(filter1_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left))
           filteredSet->push(this->at(left));
       return filteredSet;
     }
     
-    setSelf filter(filter2_predicate filterFunction)
+    dynamicSetSelf filter(filter2_predicate filterFunction)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (sizeDataType index = 0; index < this->size; index++)
         if (filterFunction(this->at(index), index, this))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter2_predicate filterFunction, sizeDataType size)
+    dynamicSetSelf filter(filter2_predicate filterFunction, sizeDataType size)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         if (filterFunction(this->at(index), index, this))
           filteredSet->push(this->at(index));
       return filteredSet;
     }
     
-    setSelf filter(filter2_predicate filterFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf filter(filter2_predicate filterFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf filteredSet;
+      dynamicSetSelf filteredSet;
       for (; 0 <= left && left < right && right < this->size; left++)
         if (filterFunction(this->at(left), left, this))
           filteredSet->push(this->at(left));
@@ -633,73 +633,73 @@ class set
       return xsomeCondition;
     }
     
-    setSelf map(valueModification_callback mapFunction)
+    dynamicSetSelf map(valueModification_callback mapFunction)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < this->size; index++)
         mapSet->push(mapFunction(this->at(index)));
       return mapSet;
     }
     
-    setSelf map(valueModification_callback mapFunction, sizeDataType size)
+    dynamicSetSelf map(valueModification_callback mapFunction, sizeDataType size)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         mapSet->push(mapFunction(this->at(index)));
       return mapSet;
     }
     
-    setSelf map(valueModification_callback mapFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf map(valueModification_callback mapFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left)));
       return mapSet;
     }
     
-    setSelf map(valueModification1_callback mapFunction)
+    dynamicSetSelf map(valueModification1_callback mapFunction)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < this->size; index++)
         mapSet->push(mapFunction(this->at(index), index));
       return mapSet;
     }
     
-    setSelf map(valueModification1_callback mapFunction, sizeDataType size)
+    dynamicSetSelf map(valueModification1_callback mapFunction, sizeDataType size)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         mapSet->push(mapFunction(this->at(index), index));
       return mapSet;
     }
     
-    setSelf map(valueModification1_callback mapFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf map(valueModification1_callback mapFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left), left));
       return mapSet;
     }
     
-    setSelf map(valueModification2_callback mapFunction)
+    dynamicSetSelf map(valueModification2_callback mapFunction)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < this->size; index++)
         mapSet->push(mapFunction(this->at(index), index, this));
       return mapSet;
     }
     
-    setSelf map(valueModification2_callback mapFunction, sizeDataType size)
+    dynamicSetSelf map(valueModification2_callback mapFunction, sizeDataType size)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (sizeDataType index = 0; index < size && size <= this->size; index++)
         mapSet->push(mapFunction(this->at(index), index, this));
       return mapSet;
     }
     
-    setSelf map(valueModification2_callback mapFunction, sizeDataType left, sizeDataType right)
+    dynamicSetSelf map(valueModification2_callback mapFunction, sizeDataType left, sizeDataType right)
     {
-      setSelf mapSet;
+      dynamicSetSelf mapSet;
       for (; 0 <= left && left < right && right < this->size; left++)
         mapSet->push(mapFunction(this->at(left), left, this));
       return mapSet;
@@ -986,130 +986,130 @@ class set
       }
     }
     
-    void copy(setSelf *sourceSet)
+    void copy(dynamicSetSelf *sourceDynamicSet)
     {
-      for (sizeDataType index = 0; index < this->size && index < sourceSet->size; index++)
-        this->items[index] = sourceSet->at(index);
+      for (sizeDataType index = 0; index < this->size && index < sourceDynamicSet->size; index++)
+        this->items[index] = sourceDynamicSet->at(index);
     }
     
-    void copy(setSelf *sourceSet, sizeDataType size)
+    void copy(dynamicSetSelf *sourceDynamicSet, sizeDataType size)
     {
-      for (sizeDataType index = 0; index < size && size <= this->size && size <= sourceSet->size; index++)
-        this->items[index] = sourceSet->at(index);
+      for (sizeDataType index = 0; index < size && size <= this->size && size <= sourceDynamicSet->size; index++)
+        this->items[index] = sourceDynamicSet->at(index);
     }
     
-    void copy(setSelf *sourceSet, sizeDataType left, sizeDataType right)
+    void copy(dynamicSetSelf *sourceDynamicSet, sizeDataType left, sizeDataType right)
     {
-      for (; 0 <= left && left < right && right < this->size && right < sourceSet->size; left++)
-        this->items[left] = sourceSet->at(left);
+      for (; 0 <= left && left < right && right < this->size && right < sourceDynamicSet->size; left++)
+        this->items[left] = sourceDynamicSet->at(left);
     }
     
-    setSelf join(setSelf *sourceSet)
+    dynamicSetSelf join(dynamicSetSelf *sourceDynamicSet)
     {
-      setSelf returnSet(this->items, this->size, this->capacity);
+      dynamicSetSelf returnSet(this->items, this->size, this->capacity);
 
-      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < sourceSet->size; sourceSetIndex++)
+      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < sourceDynamicSet->size; sourceSetIndex++)
       {
         bool itemIsNotInTheSet = 1;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
-          itemIsNotInTheSet &= sourceSet->at(sourceSetIndex) != returnSet.at(returnSetIndex);
+          itemIsNotInTheSet &= sourceDynamicSet->at(sourceSetIndex) != returnSet.at(returnSetIndex);
         
         if (itemIsNotInTheSet)
-          returnSet.push(sourceSet->at(sourceSetIndex));
+          returnSet.push(sourceDynamicSet->at(sourceSetIndex));
       }
       
       return returnSet;
     }
     
-    setSelf join(setSelf *sourceSet, sizeDataType size)
+    dynamicSetSelf join(dynamicSetSelf *sourceDynamicSet, sizeDataType size)
     {
-      setSelf returnSet(this->items, this->size, this->capacity);
+      dynamicSetSelf returnSet(this->items, this->size, this->capacity);
 
-      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < size && size <= sourceSet->size; sourceSetIndex++)
+      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < size && size <= sourceDynamicSet->size; sourceSetIndex++)
       {
         bool itemIsNotInTheSet = 1;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
-          itemIsNotInTheSet &= sourceSet->at(sourceSetIndex) != returnSet.at(returnSetIndex);
+          itemIsNotInTheSet &= sourceDynamicSet->at(sourceSetIndex) != returnSet.at(returnSetIndex);
         
         if (itemIsNotInTheSet)
-          returnSet.push(sourceSet->at(sourceSetIndex));
+          returnSet.push(sourceDynamicSet->at(sourceSetIndex));
       }
       
       return returnSet;
     }
     
-    setSelf join(setSelf *sourceSet, sizeDataType left, sizeDataType right)
+    dynamicSetSelf join(dynamicSetSelf *sourceDynamicSet, sizeDataType left, sizeDataType right)
     {
-      setSelf returnSet(this->items, this->size, this->capacity);
+      dynamicSetSelf returnSet(this->items, this->size, this->capacity);
 
-      for (; 0 <= left && left < right && right < sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < sourceDynamicSet->size; left++)
       {
         bool itemIsNotInTheSet = 1;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
-          itemIsNotInTheSet &= sourceSet->at(left) != returnSet.at(returnSetIndex);
+          itemIsNotInTheSet &= sourceDynamicSet->at(left) != returnSet.at(returnSetIndex);
         
         if (itemIsNotInTheSet)
-          returnSet.push(sourceSet->at(left));
+          returnSet.push(sourceDynamicSet->at(left));
       }
       
       return returnSet;
     }
     
-    setSelf intersect(setSelf *sourceSet)
+    dynamicSetSelf intersect(dynamicSetSelf *sourceDynamicSet)
     {
-      setSelf returnSet;
+      dynamicSetSelf returnSet;
 
-      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < sourceSet->size; sourceSetIndex++)
+      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < sourceDynamicSet->size; sourceSetIndex++)
       {
         bool itemIsInTheSet = 0;
         for (sizeDataType thisIndex = 0; thisIndex < returnSet.size; thisIndex++)
-          itemIsNotInTheSet |= sourceSet->at(sourceSetIndex) == this->at(thisIndex);
+          itemIsNotInTheSet |= sourceDynamicSet->at(sourceSetIndex) == this->at(thisIndex);
         
         if (itemIsInTheSet)
-          returnSet.push(sourceSet->at(sourceSetIndex));
+          returnSet.push(sourceDynamicSet->at(sourceSetIndex));
       }
       
       return returnSet;
     }
     
-    setSelf intersect(setSelf *sourceSet, sizeDataType size)
+    dynamicSetSelf intersect(dynamicSetSelf *sourceDynamicSet, sizeDataType size)
     {
-      setSelf returnSet;
+      dynamicSetSelf returnSet;
 
-      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < size && size sourceSet->size; sourceSetIndex++)
+      for (sizeDataType sourceSetIndex = 0; sourceSetIndex < size && size sourceDynamicSet->size; sourceSetIndex++)
       {
         bool itemIsInTheSet = 0;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
-          itemIsNotInTheSet |= sourceSet->at(sourceSetIndex) == returnSet.at(returnSetIndex);
+          itemIsNotInTheSet |= sourceDynamicSet->at(sourceSetIndex) == returnSet.at(returnSetIndex);
         
         if (itemIsInTheSet)
-          returnSet.push(sourceSet->at(sourceSetIndex));
+          returnSet.push(sourceDynamicSet->at(sourceSetIndex));
       }
       
       return returnSet;
     }
     
-    setSelf intersect(setSelf *sourceSet, sizeDataType left, sizeDataType right)
+    dynamicSetSelf intersect(dynamicSetSelf *sourceDynamicSet, sizeDataType left, sizeDataType right)
     {
-      setSelf returnSet;
+      dynamicSetSelf returnSet;
 
-      for (; 0 <= left && left < right && right < sourceSet->size; left++)
+      for (; 0 <= left && left < right && right < sourceDynamicSet->size; left++)
       {
         bool itemIsInTheSet = 0;
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
-          itemIsNotInTheSet |= sourceSet->at(left) == returnSet.at(returnSetIndex);
+          itemIsNotInTheSet |= sourceDynamicSet->at(left) == returnSet.at(returnSetIndex);
         
         if (itemIsInTheSet)
-          returnSet.push(sourceSet->at(left));
+          returnSet.push(sourceDynamicSet->at(left));
       }
       
       return returnSet;
     }
   
-    setSelf discrimate(setSelf *sourceSet)
+    dynamicSetSelf discrimate(dynamicSetSelf *sourceDynamicSet)
     {
-      setSelf returnSet = this->join(sourceSet),
-              intersectionSet = this->intersect(sourceSet);
+      dynamicSetSelf returnSet = this->join(sourceDynamicSet),
+              intersectionSet = this->intersect(sourceDynamicSet);
 
       for (sizeDataType intersectionSetIndex = 0; intersectionSetIndex < intersectionSet.size; intersectionSetIndex++)
         for (sizeDataType returnSetIndex = 0; returnSetIndex < returnSet.size; returnSetIndex++)
@@ -1118,13 +1118,13 @@ class set
       return returnSet;
     }
     
-    setSelf discrimate(setSelf *sourceSet, sizeDataType size)
+    dynamicSetSelf discrimate(dynamicSetSelf *sourceDynamicSet, sizeDataType size)
     {
-      setSelf returnSet;
+      dynamicSetSelf returnSet;
       for (sizeDataType thisIndex = 0; thisIndex < size && size <= this->size; thisIndex++)
-        for (sizeDataType sourceIndex = 0; sourceIndex < size && size <= sourceSet->size; sourceIndex++)
-          if (sourceSet->at(sourceIndex) == this->at(thisIndex))
-            returnSet.push(sourceSet->at(sourceIndex));
+        for (sizeDataType sourceIndex = 0; sourceIndex < size && size <= sourceDynamicSet->size; sourceIndex++)
+          if (sourceDynamicSet->at(sourceIndex) == this->at(thisIndex))
+            returnSet.push(sourceDynamicSet->at(sourceIndex));
       
       for (sizeDataType i = 0; i < returnSet.size - 1; i++)
         for (sizeDataType j = i + 1; j < returnSet.size;)
@@ -1136,13 +1136,13 @@ class set
       return returnSet;
     }
     
-    setSelf discrimate(setSelf *sourceSet, sizeDataType left, sizeDataType right)
+    dynamicSetSelf discrimate(dynamicSetSelf *sourceDynamicSet, sizeDataType left, sizeDataType right)
     {
-      setSelf returnSet;
+      dynamicSetSelf returnSet;
       for (sizeDataType thisIndex = left; 0 <= thisIndex && thisIndex < right && right < this->size; thisIndex++)
-        for (; 0 <= left && left < right && right < sourceSet->size; sourceIndex++)
-          if (sourceSet->at(left) == this->at(thisIndex))
-            returnSet.push(sourceSet->at(sourceIndex));
+        for (; 0 <= left && left < right && right < sourceDynamicSet->size; sourceIndex++)
+          if (sourceDynamicSet->at(left) == this->at(thisIndex))
+            returnSet.push(sourceDynamicSet->at(sourceIndex));
   
       for (sizeDataType i = 0; i < returnSet.size - 1; i++)
         for (sizeDataType j = i + 1; j < returnSet.size;)
@@ -1154,19 +1154,19 @@ class set
       return returnSet;
     }
 
-    set<sizeDataType, sizeDataType, capacityDataType>
-    search(setSelf *sourceSet)
+    dynamicSet<sizeDataType, sizeDataType, capacityDataType>
+    search(dynamicSetSelf *sourceDynamicSet)
     {
-      set<sizeDataType, sizeDataType, capacityDataType> occurences;
-      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceSet->getSize(), sizeof (sizeDataType));
+      dynamicSet<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicSet->getSize(), sizeof (sizeDataType));
       for
       (
         sizeDataType position = 1,
                      candidate = 0;
-        position < sourceSet->size;
+        position < sourceDynamicSet->size;
       )
       {
-        if (sourceSet->at(position) == sourceSet->at(candidate))
+        if (sourceDynamicSet->at(position) == sourceDynamicSet->at(candidate))
         {
           candidate++;
           longestPrefixSuffixTable[position] = candidate;
@@ -1188,11 +1188,11 @@ class set
         thisIndex < this->size;
       )
       {
-        if (this->at(thisIndex) == sourceSet->at(sourceIndex))
+        if (this->at(thisIndex) == sourceDynamicSet->at(sourceIndex))
         {
           thisIndex++;
           sourceIndex++;
-          if (sourceIndex == sourceSet->size)
+          if (sourceIndex == sourceDynamicSet->size)
           {
             occurences.push(thisIndex - sourceIndex);
             sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
@@ -1210,19 +1210,19 @@ class set
       return occurences;
     }
 
-    set<setSelf, sizeDataType, capacityDataType>
-    split(setSelf *sourceSet)
+    dynamicSet<dynamicSetSelf, sizeDataType, capacityDataType>
+    split(dynamicSetSelf *sourceDynamicSet)
     {
-      set<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceSet);      
-      set<setSelf, sizeDataType, capacityDataType> splitArray(occurences.getSize());
+      dynamicSet<sizeDataType, sizeDataType, capacityDataType> occurences = this->search(sourceDynamicSet);      
+      dynamicSet<dynamicSetSelf, sizeDataType, capacityDataType> splitDynamicSet(occurences.getSize());
       sizeDataType save = 0;
       for (sizeDataType i = 0; i < occurences.getSize(); i++)
       {
         for (;save < occurences.at(i); save++)
-          splitArray.at(i).push(this->at(save));
-        save = occurences.at(i) + sourceSet->size;
+          splitDynamicSet.at(i).push(this->at(save));
+        save = occurences.at(i) + sourceDynamicSet->size;
       }
-      return splitArray;
+      return splitDynamicSet;
     }
 };
 #endif

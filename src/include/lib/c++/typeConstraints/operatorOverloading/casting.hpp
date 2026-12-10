@@ -1,8 +1,8 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_castingHpp
 #define lib_cpp_typeConstraints_operatorOverloading_castingHpp
-template <typename dataType>
-concept castingOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept castingOverloading = requires (targetDataType a)
 {
-  a.operator dataType;
+  operator parameterDataType(a);
 };
 #endif

@@ -1,17 +1,30 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_incrementOrDecrementHpp
 #define lib_cpp_typeConstraints_operatorOverloading_incrementOrDecrementHpp
 template <typename dataType>
-concept incrementOverloading = requires (dataType a)
+concept preincrementOverloading = requires (dataType a)
 {
-    a.operator++;
+    operator++(a);
 };
 
 template <typename dataType>
-concept decrementOverloading = requires (dataType a)
+concept predecrementOverloading = requires (dataType a)
 {
-    a.operator--;
+    operator--(a);
 };
 
 template <typename dataType>
-concept incrementOrDecrementOverloading = incrementOverloading<dataType> || decrementOverloading<dataType>;
+concept postincrementOverloading = requires (dataType a)
+{
+    a.operator++(0);
+};
+
+template <typename dataType>
+concept postdecrementOverloading = requires (dataType a)
+{
+    a.operator--(0);
+};
+
+template <typename dataType>
+concept incrementOrDecrementOverloading = preincrementOverloading<dataType> || predecrementOverloading<dataType> ||
+                                          postincrementOverloading<dataType> || postdecrementOverloading<dataType>;
 #endif

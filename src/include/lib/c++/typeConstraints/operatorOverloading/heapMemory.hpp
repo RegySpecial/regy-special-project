@@ -1,27 +1,27 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_heapMemoryHpp
 #define lib_cpp_typeConstraints_operatorOverloading_heapMemoryHpp
-template <typename dataType>
-concept heapAllocationOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept heapAllocationOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-  a.operator new;
+  a.operator new(b...);
 };
 
-template <typename dataType>
-concept heapArrayAllocationOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept heapArrayAllocationOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-  a.operator new [];
+  a.operator new [](b...);
 };
 
-template <typename dataType>
-concept heapDeallocationOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept heapDeallocationOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-  a.operator delete;
+  a.operator delete(b...);
 };
 
-template <typename dataType>
-concept heapArrayDeallocationOverloading = requires (dataType a)
+template <typename targetDataType, typename ...parametersDataType>
+concept heapArrayDeallocationOverloading = requires (targetDataType a, parametersDataType ...b)
 {
-  a.operator delete [];
+  a.operator delete [](b...);
 };
 
 template <typename dataType>

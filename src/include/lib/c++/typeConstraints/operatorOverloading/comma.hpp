@@ -1,8 +1,8 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_commaHpp
 #define lib_cpp_typeConstraints_operatorOverloading_commaHpp
-template <typename dataType>
-concept commaOverloading = requires (dataType a)
+template <typename targetDataType, typename parameterDataType>
+concept commaOverloading = requires (targetDataType a, parameterDataType b)
 {
-    a.operator,;
+  a.operator,(b);
 };
 #endif

@@ -3,6 +3,6 @@
 template <typename dataType>
 concept coAwaitOverloading = requires (dataType a)
 {
-  a.operator co_await;
+  operator co_await(a);
 };
 #endif
