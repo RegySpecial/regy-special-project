@@ -1,6 +1,8 @@
 #ifndef bitManipulationHpp
 #define bitManipulationHpp
-#include "typeConstraints/operatorOverloading/operatorOverloading.hpp"
+#include "typeConstraints/operatorOverloading/bitwise/shift.hpp"
+#include "typeConstraints/operatorOverloading/bitwise/logic.hpp"
+#include "typeConstraints/operatorOverloading/arithmetic.hpp"
 /*
 *@description Header file where are defined the functions of the bit manipulation library
 *@author Regy Special
@@ -10,7 +12,7 @@
 
 //set the bit on a specific position to 1 from right to left
 template <typename numberType>
-requires noOperatorOverloading<numberType>
+requires bitwiseOrOverloading<numberType, int>
 inline numberType setBit(numberType data,unsigned char bitPosition)
 {
   return data | 1 << bitPosition;
@@ -18,7 +20,7 @@ inline numberType setBit(numberType data,unsigned char bitPosition)
 
 //clear the bit on a specific position to 0 from right to left
 template <typename numberType>
-requires noOperatorOverloading<numberType>
+requires bitwiseAndOverloading<numberType, int>
 inline numberType clearBit(numberType data,unsigned char bitPosition)
 {
   return data & ~(1 << bitPosition);
@@ -26,7 +28,7 @@ inline numberType clearBit(numberType data,unsigned char bitPosition)
 
 //toggle the bit from a specific position from right to left
 template <typename numberType>
-requires noOperatorOverloading<numberType>
+requires bitwiseXorOverloading<numberType, int>
 inline numberType toggleBit(numberType data,unsigned char bitPosition)
 {
   return data ^ 1 << bitPosition;
@@ -34,14 +36,16 @@ inline numberType toggleBit(numberType data,unsigned char bitPosition)
 
 //read the bit from a specific position from right to left
 template <typename numberType>
-requires noOperatorOverloading<numberType>
+requires rightShiftOverloading<numberType, int>
 inline bool readBit(numberType data,unsigned char bitPosition)
 {
   return data >> bitPosition & 1;
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+additionOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitSizedAddition(firstNumberType firstData, secondNumberType secondData, unsigned char size)
 {
   firstNumberType temporaryBitMask = firstData + secondData;
@@ -51,7 +55,10 @@ firstNumberType bitSizedAddition(firstNumberType firstData, secondNumberType sec
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+leftShiftOverloading<secondNumberType, unsigned char> &&
+additionOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitRangedAddition(firstNumberType firstData, secondNumberType secondData, unsigned char right, unsigned char left)
 {
   firstNumberType temporaryBitMask = firstData + (secondData << left);
@@ -61,7 +68,9 @@ firstNumberType bitRangedAddition(firstNumberType firstData, secondNumberType se
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+subtractionOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitSizedSubtraction(firstNumberType firstData, secondNumberType secondData, unsigned char size)
 {
   firstNumberType temporaryBitMask = firstData - secondData;
@@ -71,7 +80,10 @@ firstNumberType bitSizedSubtraction(firstNumberType firstData, secondNumberType 
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+leftShiftOverloading<secondNumberType, unsigned char> &&
+subtractionOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitRangedSubtraction(firstNumberType firstData, secondNumberType secondData, unsigned char right, unsigned char left)
 {
   firstNumberType temporaryBitMask = firstData - (secondData << left);
@@ -81,7 +93,9 @@ firstNumberType bitRangedSubtraction(firstNumberType firstData, secondNumberType
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+multiplicationOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitSizedMoltiplication(firstNumberType firstData, secondNumberType secondData, unsigned char size)
 {
   firstNumberType temporaryBitMask = firstData * secondData;
@@ -91,7 +105,10 @@ firstNumberType bitSizedMoltiplication(firstNumberType firstData, secondNumberTy
 }
 
 template <typename firstNumberType, typename secondNumberType>
-requires noOperatorOverloading<firstNumberType> && noOperatorOverloading<secondNumberType>
+requires
+leftShiftOverloading<secondNumberType, unsigned char> &&
+multiplicationOverloading<firstNumberType, secondNumberType> &&
+bitwiseOrOverloading<firstNumberType, bool>
 firstNumberType bitRangedMoltiplication(firstNumberType firstData, secondNumberType secondData, unsigned char right, unsigned char left)
 {
   firstNumberType temporaryBitMask = firstData * (secondData << left);
@@ -101,11 +118,10 @@ firstNumberType bitRangedMoltiplication(firstNumberType firstData, secondNumberT
 }
 
 template <typename numberType>
-requires noOperatorOverloading<numberType>
 numberType maxBits(numberType data)
 {
   unsigned char maximumBits = 0;
-  for (; readBit(data, maximumBits); maximumBits++);
+  for (; readBit<numberType>(data, maximumBits); maximumBits++);
   return maximumBits;
 }
 #endif
