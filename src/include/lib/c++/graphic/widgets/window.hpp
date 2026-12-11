@@ -3,7 +3,7 @@
 #include "../application/application.hpp"
 #include "widget.hpp"
 #include "../../../../main/c/manageArguments.h"
-#include "../../bitManipulation.hpp"
+#include "../../bitOperations.hpp"
 #include "../../../../main/c/generalPurposeMaskBits.h"
 #include "image.hpp"
 

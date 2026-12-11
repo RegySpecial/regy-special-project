@@ -1,4 +1,4 @@
-#include "../../../src/include/lib/c++/typeConstraints/operatorOverloading/arithmetic.hpp"
+#include "../../../../src/include/lib/c++/typeConstraints/operatorOverloading/arithmetic.hpp"
 #include <stdio.h>
 
 class vector
@@ -45,10 +45,7 @@ class vector
 };
 
 template<typename coso>
-requires requires(coso A)
-{
-  {A.operator-(0)};
-}
+requires subtractionOverloading<coso, coso>
 void print(coso a)
 {
   printf("address: %p\n", &a);

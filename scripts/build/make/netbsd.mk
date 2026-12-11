@@ -51,31 +51,31 @@ amd64-regyspecial =  bin/exec/elf/linux/amd64/RegySpecial
 arm-regyspecial =  bin/exec/elf/linux/arm/RegySpecial
 riscv-regyspecial =  bin/exec/elf/linux/riscv/RegySpecial
 
-build-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppBitManipulationLibrary) $(goImageLibraryArchive)
+build-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppbitOperationsLibrary) $(goImageLibraryArchive)
 	c++ -std=c++26 -Wall -Wextra -O \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \
 	-lX11 -lodbc -lGL
 
-debug-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppBitManipulationLibrary) $(goImageLibraryArchive)
+debug-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppbitOperationsLibrary) $(goImageLibraryArchive)
 	c++ -std=c++26 -Wall -Wextra -g \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \
 	-lX11 -lodbc -lGL
 
-sanitize-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppBitManipulationLibrary) $(goImageLibraryArchive)
+sanitize-amd64-linux-elf:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppbitOperationsLibrary) $(goImageLibraryArchive)
 	c++ -std=c++26 -Wall -Wextra -g -fsanitize=address \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \
@@ -85,27 +85,27 @@ build-amd64-save-temps:
 	c++ -std=c++26 -Wall -Wextra -O \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \
 	-lX11 -lodbc -lGL -save-temps
 
-debug-amd64-save-temps:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppBitManipulationLibrary) $(goImageLibraryArchive)
+debug-amd64-save-temps:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppbitOperationsLibrary) $(goImageLibraryArchive)
 	c++ -std=c++26 -Wall -Wextra -g \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \
 	-lX11 -lodbc -lGL -save-temps
 
-sanitize-amd64-save-temps:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppBitManipulationLibrary) $(goImageLibraryArchive)
+sanitize-amd64-save-temps:$(cAudioBeepLibrary) $(cConsole) $(mainFile) $(cppbitOperationsLibrary) $(goImageLibraryArchive)
 	c++ -std=c++26 -Wall -Wextra -g \
 	$(cConsole) \
 	$(mainFile) \
-	$(bitManipulationLibrary) \
+	$(bitOperationsLibrary) \
 	$(goImageLibraryArchive) \
 	$(beepLibrary) \
 	-o $(amd64-elf) \

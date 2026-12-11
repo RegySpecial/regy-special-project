@@ -1,6 +1,5 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_arithmeticHpp
 #define lib_cpp_typeConstraints_operatorOverloading_arithmeticHpp
-#include <concepts>
 template <typename targetDataType, typename parameterDataType>
 concept additionOverloading = requires (targetDataType a, parameterDataType b)
 {

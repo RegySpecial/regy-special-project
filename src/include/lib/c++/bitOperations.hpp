@@ -1,5 +1,5 @@
-#ifndef bitManipulationHpp
-#define bitManipulationHpp
+#ifndef lib_cpp_bitOperationsHpp
+#define lib_cpp_bitOperationsHpp
 #include "typeConstraints/operatorOverloading/bitwise/shift.hpp"
 #include "typeConstraints/operatorOverloading/bitwise/logic.hpp"
 #include "typeConstraints/operatorOverloading/arithmetic.hpp"

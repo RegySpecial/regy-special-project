@@ -9,6 +9,7 @@ goImageLibrary = src/lib/go/CImage.go
 
 amd64-testManageArguments = /home/regyspecial/Scrivania/amd64-testManageArguments
 amd64-testVideoGame =       /home/regyspecial/Scrivania/amd64-testVideoGame
+amd64-testBitOperations =   test/bin/exec/linux/amd64/bitOperations
 
 build-amd64-testManageArguments: $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments)
 	g++ -std=c++26 -Wall -Wextra -O $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments) -o $(amd64-testManageArguments)
@@ -60,5 +61,8 @@ test-amd64-beep-and-console: $(testBeep) $(cConsole) $(cAudioBeepLibrary)
 	gcc -std=c23 -Wall -Wextra -O3 $(testBeep) $(cConsole) $(cAudioBeepLibrary) -o /home/regyspecial/Scrivania/test-beep
 
 test-amd64-videoGame:
+
+test-amd64-bitOperations:
+	g++ -Wall -Wextra -O3 -std=c++26 test/src/lib/c++/bitManipulation.cpp -o test/bin/exec/elf/linux/amd64/bitManipulation
 
 operatingSystem := $(shell uname -o)

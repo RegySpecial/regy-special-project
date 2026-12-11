@@ -34,8 +34,8 @@
 #include <math.h>
 //include CGO image functions for image manipulation contained in CImage.go
 #include "../../include/lib/go/CImage.h"
-//include bit manipulation functions contained in bitManipulation.cpp
-#include "../../include/lib/c++/bitManipulation.hpp"
+//include bit manipulation functions contained in bitOperations.cpp
+#include "../../include/lib/c++/bitOperations.hpp"
 //include arrays manipulation functions contained in arrays.cpp
 #include "../../include/lib/c++/DSA/algorithms/arrays.hpp"
 #include "../../include/main/c/dialogOrganization.h"

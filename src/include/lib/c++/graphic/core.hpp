@@ -15,7 +15,7 @@ typedef wayland_window windowType;
 #include "../../c++/DSA/dataStructures/dynamicArray.hpp"
 #include "../../c++/DSA/algorithms/arrays.hpp"
 #include "../../../main/c/manageArguments.h"
-#include "../../c++/bitManipulation.hpp"
+#include "../../c++/bitOperations.hpp"
 typedef Display displayConnection;
 typedef Window windowType;
 class application;
