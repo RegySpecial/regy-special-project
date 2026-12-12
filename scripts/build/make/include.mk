@@ -3,13 +3,14 @@ cAudioBeepLibrary = src/lib/c/audio/beep.c
 cColorsLibrary =    src/lib/c/colors.c
 cManageArguments =  src/main/c/manageArguments.c
 
-testManageArguments = test/c++/manageArguments.cpp
+testManageArguments = test/src/main/c++/manageArguments.cpp
+testBitOperations = test/src/lib/c++/bitOperations.cpp
 
 goImageLibrary = src/lib/go/CImage.go
 
 amd64-testManageArguments = /home/regyspecial/Scrivania/amd64-testManageArguments
 amd64-testVideoGame =       /home/regyspecial/Scrivania/amd64-testVideoGame
-amd64-testBitOperations =   test/bin/exec/linux/amd64/bitOperations
+amd64-testBitOperations =   test/bin/exec/elf/linux/amd64/bitOperations
 
 build-amd64-testManageArguments: $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments)
 	g++ -std=c++26 -Wall -Wextra -O $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments) -o $(amd64-testManageArguments)
@@ -62,7 +63,7 @@ test-amd64-beep-and-console: $(testBeep) $(cConsole) $(cAudioBeepLibrary)
 
 test-amd64-videoGame:
 
-test-amd64-bitOperations:
-	g++ -Wall -Wextra -O3 -std=c++26 test/src/lib/c++/bitManipulation.cpp -o test/bin/exec/elf/linux/amd64/bitManipulation
+test-amd64-bitOperations: $(testBitOperations)
+	g++ -Wall -Wextra -O3 -std=c++26 $(testBitOperations) -o $(amd64-testBitOperations)
 
 operatingSystem := $(shell uname -o)

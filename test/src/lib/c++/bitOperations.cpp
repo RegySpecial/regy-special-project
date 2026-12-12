@@ -15,7 +15,19 @@ int main()
       bitOperationScan = scanf("%s", bitOperationOrExit);
       if (!strcmp(bitOperationOrExit, "exit"))
         return 0;
-      else if (strcmp(bitOperationOrExit, "setBit") || strcmp(bitOperationOrExit, "clearBit"))
+      else if (!strcmp(bitOperationOrExit, "setBit"))
+      {
+        int numberDataType;
+        do
+        {
+          char dataType[sizeof "unsigned long long"];
+          printf("Inserire il tipo di dato del bersaglio:");
+          numberDataType = scanf("%s", dataType);
+        } while (numberDataType != 1);
+      }
+      else if (!strcmp(bitOperationOrExit, "clearBit"))
+        puts("you digited \"clearBit\" #2");
+      else
         printf("\"%s\" è un operazione invalida!\n", bitOperationOrExit);
     }
     while (bitOperationScan != 1);
