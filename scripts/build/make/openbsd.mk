@@ -15,37 +15,37 @@ goImageLibrary = src/lib/go/CImage.go
 
 build-386-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=386 go build -buildmode=c-archive -o $(goImageLibrary) $(386-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/386/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/386/Cimage.h src/definition/lib/go
 
 amd64-a-goImageLibrary = bin/lib/static/a/go/elf/openbsd/amd64/CImage.a
 
 build-amd64-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=amd64 go build -buildmode=c-archive -o $(goImageLibrary) $(amd64-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/amd64/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/amd64/Cimage.h src/definition/lib/go
 
 arm-a-goImageLibrary = bin/lib/static/a/go/elf/openbsd/arm/CImage.a
 
 build-arm-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=arm go build -buildmode=c-archive -o $(goImageLibrary) $(arm-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/arm/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/arm/Cimage.h src/definition/lib/go
 
 arm64-a-goImageLibrary = bin/lib/static/a/go/elf/openbsd/arm64/CImage.a
 
 build-arm64-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=arm64 go build -buildmode=c-archive -o $(goImageLibrary) $(arm64-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/arm64/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/arm64/Cimage.h src/definition/lib/go
 
 ppc64-a-goImageLibrary = bin/lib/static/a/go/elf/openbsd/ppc64/CImage.a
 
 build-ppc64-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=ppc64 go build -buildmode=c-archive -o $(goImageLibrary) $(ppc64-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/ppc64/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/ppc64/Cimage.h src/definition/lib/go
 
 riscv64-a-goImageLibrary = bin/lib/static/a/go/elf/openbsd/riscv64/CImage.a
 
 build-riscv64-a-goImageLibrary: $(goImageLibrary)
 	GOOS=openbsd GOARCH=riscv64 go build -buildmode=c-archive -o $(goImageLibrary) $(riscv64-a-goImageLibrary)
-	mv bin/lib/static/a/elf/openbsd/riscv64/Cimage.h src/include/lib/go
+	mv bin/lib/static/a/elf/openbsd/riscv64/Cimage.h src/definition/lib/go
 
 mainWindow =        src/main/c++/mainWindow.cpp
 mainScreenButtons = src/main/c++/mainScreenButtons.cpp

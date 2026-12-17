@@ -1,0 +1,27 @@
+*
+{
+  color: lime;
+  border-color: lime;
+}
+
+html
+{
+  background-color: black;
+}
+
+#programmingLanguagesUse
+{
+  border: solid 1px lime;
+  width: 100%;
+  & circle
+  {
+    fill: blue;
+  }
+  & text
+  {
+    fill: red;
+    stroke: blue;
+    font-size: 100px;
+    text-align: center;
+  }
+}

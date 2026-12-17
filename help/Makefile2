@@ -5,8 +5,8 @@
 # @date (LEO AI) on 2026 May 19th Tuesday, 15:08:53
 
 # --- Main Source Files ---
-mainFileWindowsUNIX=./Windows-UNIX/src/main/RegySpecial.cpp
-mainFileMacOS=./Apple/src/main/RegySpecial.swift
+mainFileWindowsUNIX=./Windows-UNIX/src/implementation/main/RegySpecial.cpp
+mainFileMacOS=./Apple/src/implementation/main/RegySpecial.swift
 resourceScript=./Windows-UNIX/src/res/Windows.rc
 
 # --- Compilers (Host & Cross) ---
@@ -57,7 +57,7 @@ all: build-linux-x64 build-linux-x86 build-linux-arm64 build-linux-arm build-win
 # --- Build Image Library (Generic) ---
 build-image-a: $(imageManipulationLibrary)
 	go build -buildmode=c-archive -o $(imageManipulationArchive) $(imageManipulationLibrary)
-	mv ./Windows-UNIX/lib/bin/static/CGO/CImage.h ./Windows-UNIX/include/CGO
+	mv ./Windows-UNIX/lib/bin/static/CGO/CImage.h ./Windows-UNIX/definition/CGO
 
 # --- Linux Builds (Native & Cross) ---
 # x86_64
@@ -119,7 +119,7 @@ clean:
 	rm -rf ./Windows-UNIX/Linux/*/RegySpecial*
 	rm -rf ./Apple/*/RegySpecial*
 	rm -f $(imageManipulationArchive)
-	rm -f ./Windows-UNIX/include/CGO/CImage.h
+	rm -f ./Windows-UNIX/definition/CGO/CImage.h
 	rm -f $(windowsResources)
 
 .PHONY: all build-image-a build-linux-x64 build-linux-x86 build-linux-arm64 build-linux-arm \

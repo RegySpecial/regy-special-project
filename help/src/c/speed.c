@@ -106,7 +106,7 @@ int main()
       );
       printf
       (
-        "mv bin/lib/static/a/%s/%s/%s/Cimage.h src/include/lib/go\n\n",
+        "mv bin/lib/static/a/%s/%s/%s/Cimage.h src/definition/lib/go\n\n",
         !strcmp(archs[a],"windows")
         ? "pe"
         : !(strcmp(archs[a],"darwin") && strcmp(archs[a],"ios"))

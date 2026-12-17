@@ -1,5 +1,5 @@
-#include "../../../src/include/lib/c++/DSA/dataStructures/dynamicArray.hpp"
-#include "../../../src/include/main/c/console.h"
+#include "../../../../src/definition/lib/c++/DSA/dataStructures/dynamicArray.hpp"
+#include "../../../../src/definition/main/c/console.h"
 #include <string.h>
 
 int main()

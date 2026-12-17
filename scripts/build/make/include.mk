@@ -3,8 +3,8 @@ cAudioBeepLibrary = src/lib/c/audio/beep.c
 cColorsLibrary =    src/lib/c/colors.c
 cManageArguments =  src/main/c/manageArguments.c
 
-testManageArguments = test/src/main/c++/manageArguments.cpp
-testBitOperations = test/src/lib/c++/bitOperations.cpp
+testManageArguments = test/src/implementation/main/c++/manageArguments.cpp
+testBitOperations = test/src/implementation/lib/c++/bitOperations.cpp
 
 goImageLibrary = src/lib/go/CImage.go
 

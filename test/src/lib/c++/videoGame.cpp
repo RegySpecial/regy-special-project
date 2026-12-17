@@ -1,5 +1,5 @@
-#include "../../../src/include/lib/c++/graphic/application/application.hpp"
-#include "../../../src/include/lib/c++/graphic/widgets/window.hpp"
+#include "../../../src/definition/lib/c++/graphic/application/application.hpp"
+#include "../../../src/definition/lib/c++/graphic/widgets/window.hpp"
 
 int main(int argc, char * argv[], char * envp[])
 {

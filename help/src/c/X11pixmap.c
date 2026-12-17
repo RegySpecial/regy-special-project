@@ -7,7 +7,7 @@ and modified by me
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
-#include "../include/CGO/CImage.h"
+#include "../definition/CGO/CImage.h"
 #include <limits.h>
 int main(int argc,char *argv[])
 {

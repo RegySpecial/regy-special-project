@@ -1,4 +1,4 @@
-#include "../../../src/include/lib/c++/DSA/dataStructures/dynamicArray.hpp"
+#include "../../../src/definition/lib/c++/DSA/dataStructures/dynamicArray.hpp"
 #include <stdio.h>
 
 int main()

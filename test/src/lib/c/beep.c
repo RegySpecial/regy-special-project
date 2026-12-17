@@ -1,5 +1,5 @@
-#include "../../../src/include/lib/c/audio/beep.h"
-#include "../../../src/include/main/c/console.h"
+#include "../../../src/definition/lib/c/audio/beep.h"
+#include "../../../src/definition/main/c/console.h"
 #include <sound/asound.h>
 #include <sound/asequencer.h>
 
