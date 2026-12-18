@@ -15,7 +15,7 @@ int main()
   do
   {
     const char *commandList[] = {"push", "pop", "insert", "at", "remove", "exit"};
-    printf("Print the operation to execute with the dynamic array:");
+    printf("Print the operation to execute with the dynamic array or exit:");
     scanf("%s", commandInput);
     
     for (unsigned char commandIndex = 0; commandIndex < sizeof commandList / sizeof *commandList; commandIndex++)

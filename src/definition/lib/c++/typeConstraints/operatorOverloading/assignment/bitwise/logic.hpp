@@ -3,19 +3,19 @@
 template <typename targetDataType, typename parameterDataType>
 concept bitwiseAndAndAssignmentOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator&=;
+  a.operator&=(b);
 };
 
 template <typename targetDataType, typename parameterDataType>
 concept bitwiseOrAndAssignmentOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator|=;
+  a.operator|=(b);
 };
 
 template <typename targetDataType, typename parameterDataType>
 concept bitwiseXorAndAssignmentOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator^=;
+  a.operator^=(b);
 };
 
 template <typename targetDataType, typename parameterDataType>

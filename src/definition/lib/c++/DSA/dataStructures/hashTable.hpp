@@ -1,7 +1,7 @@
 #ifndef tablesHpp
 #define tablesHpp
 #include <stdlib.h>
-#include "../../typeConstratints/primitive.hpp"
+#include "../../typeConstraints/numbers.hpp"
 
 template <
   typename keyDataType,

@@ -4,7 +4,7 @@
 *@date (First version [Linux/Parrot OS]) 2026 March 7th Saturday, 16:12:08
 *@license GNU General Public License to stop private corporation to not share source code
 */
-#include "../../definition/main/c/manageArguments.h"
+#include "../../../definition/main/c/manageArguments.h"
 
 gameContextStructure manageUserFlag(int argc, char *argv[])
 {

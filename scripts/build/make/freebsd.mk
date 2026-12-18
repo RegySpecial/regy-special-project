@@ -1,6 +1,6 @@
-cConsole =   src/lib/c/console.c
-cAudioBeepLibrary = src/lib/c/audio/beep.c
-cManageArguments =  src/main/c/manageArguments.c
+cConsole =   src/implementation/lib/c/console.c
+cAudioBeepLibrary = src/implementation/lib/c/audio/beep.c
+cManageArguments =  src/implementation/main/c/manageArguments.c
 
 testManageArguments = test/manageArguments.cpp
 
@@ -9,7 +9,7 @@ amd64-testManageArguments = /home/regyspecial/Scrivania/testManageArguments
 build-amd64-testManageArguments: $(cManageArguments) $(cConsole) $(testManageArguments)
 	c++ -std=c++26 -Wall -Wextra -O $(cManageArguments) $(cConsole) $(testManageArguments) -o $(amd64-testManageArguments)
 
-goImageLibrary = src/lib/go/CImage.go
+goImageLibrary = src/implementation/lib/go/CImage.go
 
 386-a-goImageLibrary = bin/lib/static/a/go/elf/freebsd/386/CImage.a
 
@@ -35,17 +35,17 @@ build-arm64-a-goImageLibrary: $(goImageLibrary)
 	GOOS=freebsd GOARCH=arm64 go build -buildmode=c-archive -o $(goImageLibrary) $(arm64-a-goImageLibrary)
 	mv bin/lib/static/a/elf/freebsd/arm64/Cimage.h src/definition/lib/go
 
-mainWindow =        src/main/c++/mainWindow.cpp
-mainScreenButtons = src/main/c++/mainScreenButtons.cpp
-mainDialogs =       src/main/c++/mainDialogs.cpp
-gameModeButtons =   src/main/c++/gameModeButtons.cpp
-form =              src/main/c++/form.cpp
-formTextBox =       src/main/c++/formTextBox.cpp
+mainWindow =        src/implementation/main/c++/mainWindow.cpp
+mainScreenButtons = src/implementation/main/c++/mainScreenButtons.cpp
+mainDialogs =       src/implementation/main/c++/mainDialogs.cpp
+gameModeButtons =   src/implementation/main/c++/gameModeButtons.cpp
+form =              src/implementation/main/c++/form.cpp
+formTextBox =       src/implementation/main/c++/formTextBox.cpp
 
 build-amd64-testVideoGame: $(mainWindow) $(mainScreenButtons) $(mainDialogs) $(gameModeButtons) $(form) $(formTextBox)
 	c++ -std=c++26 -Wall -Wextra -O $(cManageArguments) $(cConsole) $(testManageArguments) -o $(amd64-testManageArguments)
 
-main = src/main/c++/main.cpp
+main = src/implementation/main/c++/main.cpp
 
 amd64-regyspecial =  bin/exec/elf/linux/amd64/RegySpecial
 arm-regyspecial =  bin/exec/elf/linux/arm/RegySpecial

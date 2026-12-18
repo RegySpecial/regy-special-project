@@ -6,7 +6,7 @@
 *@date (First version [Linux/Parrot OS]) 2026 June 11th Thursday, 13:47:47
 *@license GNU General Public License to stop private corporation to not share source code
 */
-#include "../../definition/main/c/console.h"
+#include "../../../definition/main/c/console.h"
 
 void variableArguments_errorMessage(const char *errorMessageFormat, va_list variableArguments)
 {

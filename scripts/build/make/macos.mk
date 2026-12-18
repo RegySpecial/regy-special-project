@@ -3,7 +3,7 @@
 #@date 2026 January 16th Friday, 21:11:03
 #@license GNU General Public License to stop private corporation to not share source code
 cConsole-header = src/definition/lib/c/console.h
-cConsole =        src/lib/c/console.c
+cConsole =        src/implementation/lib/c/console.c
 
 amd64-ios-machO-cConsole =   bin/lib/static/c/o/mach-o/ios/amd64/console.o
 amd64-macos-machO-cConsole = bin/lib/static/c/o/mach-o/macos/amd64/console.o
@@ -19,7 +19,7 @@ build-arm64-ios-machO-cConsole: $(cConsole)
 build-arm64-macos-machO-cConsole: $(cConsole)
 	gcc -std=c23 -Wall -Wextra -O -c $(cConsole) -o $(amd64-macos-machO-cConsole)
 
-cAudioBeepLibrary = src/lib/c/audio/beep.c
+cAudioBeepLibrary = src/implementation/lib/c/audio/beep.c
 
 amd64-ios-machO-cAudioBeepLibrary =    bin/lib/static/c/o/mach-o/ios/amd64/audioBeepLibrary.o
 amd64-macos-machO-cAudioBeepLibrary =  bin/lib/static/c/o/mach-o/macos/amd64/audioBeepLibrary.o
@@ -35,7 +35,7 @@ build-arm64-ios-machO-cAudioBeepLibrary: $(cAudioBeepLibrary)
 build-arm64-macos-machO-cAudioBeepLibrary: $(cAudioBeepLibrary)
 	gcc -std=c23 -Wall -Wextra -O -c $(cAudioBeepLibrary) -o $(amd64-macos-machO-cAudioBeepLibrary)
 
-cColorsLibrary =    src/lib/c/colors.c
+cColorsLibrary =    src/implementation/lib/c/colors.c
 
 amd64-ios-machO-cColorsLibrary =    bin/lib/static/c/o/mach-o/ios/amd64/colors.o
 amd64-macos-machO-cColorsLibrary =  bin/lib/static/c/o/mach-o/macos/amd64/colors.o
@@ -51,7 +51,7 @@ build-arm64-ios-machO-cManageArguments: $(cColorsLibrary)
 build-arm64-macos-machO-cAudioBeepLibrary: $(cManageArguments)
 	gcc -std=c23 -Wall -Wextra -O -c $(cColorsLibrary) -o $(amd64-macos-machO-cColorsLibrary)
 
-cManageArguments =   src/main/c/manageArguments.c
+cManageArguments =   src/implementation/main/c/manageArguments.c
 
 amd64-ios-machO-cManageArguments =    bin/lib/static/c/o/mach-o/ios/amd64/manageArguments.o
 amd64-macos-machO-cManageArguments =  bin/lib/static/c/o/mach-o/macos/amd64/manageArguments.o
@@ -75,7 +75,7 @@ amd64-macos-machO-testManageArguments = /Users/*/Desktop/testManageArguments
 build-amd64-macos-machO-testManageArguments: $(testManageArguments) $(amd64-macos-machO-cManageArguments) $(amd64-macos-machO-cColorsLibrary) $(amd64-macos-machO-cAudioBeepLibrary)
 	g++ -std=c++26 -Wall -Wextra -O $(testManageArguments) $(amd64-macos-machO-cManageArguments) $(amd64-macos-machO-cColorsLibrary) $(amd64-macos-machO-cAudioBeepLibrary) -o $(amd64-macos-machO-testManageArguments)
 
-goImageLibrary = src/lib/go/CImage.go
+goImageLibrary = src/implementation/lib/go/CImage.go
 
 ppc64-aix-elf-a-goImageLibrary = bin/lib/static/a/go/elf/aix/ppc64/CImage.a
 
@@ -197,12 +197,12 @@ build-arm64-windows-pe-a-goImageLibrary: $(goImageLibrary)
 	GOOS=windows GOARCH=arm64 go build -buildmode=c-archive -o $(goImageLibrary) $(arm64-windows-pe-a-goImageLibrary)
 	mv bin/lib/static/a/pe/windows/arm64/Cimage.h src/definition/lib/go
 
-apple-mainWindow =        src/main/swift/mainWindow.swift
-apple-mainScreenButtons = src/main/swift/mainScreenButtons.swift
-apple-mainDialogs =       src/main/swift/mainDialogs.swift
-apple-gameModeButtons =   src/main/swift/gameModeButtons.swift
-apple-form =              src/main/swift/form.swift
-apple-formTextBox =       src/main/swift/formTextBox.swift
+apple-mainWindow =        src/implementation/main/swift/mainWindow.swift
+apple-mainScreenButtons = src/implementation/main/swift/mainScreenButtons.swift
+apple-mainDialogs =       src/implementation/main/swift/mainDialogs.swift
+apple-gameModeButtons =   src/implementation/main/swift/gameModeButtons.swift
+apple-form =              src/implementation/main/swift/form.swift
+apple-formTextBox =       src/implementation/main/swift/formTextBox.swift
 
 build-amd64-macos-machO-testManageArguments: $(mainWindow) $(mainScreenButtons) $(mainDialogs) $(gameModeButtons) $(form) $(formTextBox)
 	g++ -std=c++26 -Wall -Wextra -O $(testManageArguments) $(amd64-macos-machO-manageArguments) -o $(amd64-macos-machO-testManageArguments)
@@ -210,7 +210,7 @@ build-amd64-macos-machO-testConsole: $(cConsole) $(cConsole-header)
 	gcc -Wall -Wextra -std=c2x -O3 -c $(cConsole) -o bin/lib/static/c/o/mach-o/macos/x86_64/console.o
 	swiftc -O -import-objc-header $(cConsole-header) test/swift/escape.swift bin/lib/static/c/o/mach-o/macos/x86_64/console.o -o test/swift/escape
  
-apple-main = src/main/swift/main.swift
+apple-main = src/implementation/main/swift/main.swift
 
 #object files
 macos-machO = bin/exec/macos/mach-o/amd64/RegySpecial

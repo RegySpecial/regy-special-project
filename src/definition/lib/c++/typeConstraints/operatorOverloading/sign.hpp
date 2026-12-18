@@ -13,5 +13,5 @@ concept minusOverloading = requires (dataType a)
 };
 
 template <typename dataType>
-concept incrementOrDecrementOverloading = plusOverloading<dataType> || minusOverloading<dataType>;
+concept signOverloading = plusOverloading<dataType> || minusOverloading<dataType>;
 #endif

@@ -159,7 +159,7 @@ class dynamicSet
       if (size > this->capacity)
         return 0;
       
-      for (sizeDataType i = size ; i < this->size; i++)
+      for (sizeDataType i = size; i < this->size; i++)
         this->items[i] = 0;
 
       this->size = size;
@@ -1158,7 +1158,7 @@ class dynamicSet
     search(dynamicSetSelf *sourceDynamicSet)
     {
       dynamicSet<sizeDataType, sizeDataType, capacityDataType> occurences;
-      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicSet->getSize(), sizeof (sizeDataType));
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicSet->size, sizeof (sizeDataType));
       for
       (
         sizeDataType position = 1,
@@ -1210,6 +1210,113 @@ class dynamicSet
       return occurences;
     }
 
+    dynamicSet<sizeDataType, sizeDataType, capacityDataType>
+    search(dynamicSetSelf *sourceDynamicSet, sizeDataType size)
+    {
+      dynamicSet<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicSet->size, sizeof (sizeDataType));
+      for
+      (
+        sizeDataType position = 1,
+                     candidate = 0;
+        position < sourceDynamicSet->size;
+      )
+      {
+        if (sourceDynamicSet->at(position) == sourceDynamicSet->at(candidate))
+        {
+          candidate++;
+          longestPrefixSuffixTable[position] = candidate;
+          position++;
+        }
+        else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
+        {
+          longestPrefixSuffixTable[position] = 0;
+          position++;
+        }
+      }
+
+      for
+      (
+        sizeDataType thisIndex = 0,
+                     sourceIndex = 0;
+        thisIndex < size && size < this->size;
+      )
+      {
+        if (this->at(thisIndex) == sourceDynamicSet->at(sourceIndex))
+        {
+          thisIndex++;
+          sourceIndex++;
+          if (sourceIndex == sourceDynamicSet->size)
+          {
+            occurences.push(thisIndex - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
+        }
+        else if (sourceIndex)
+          sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+        else
+          thisIndex++;
+      }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
+
+      return occurences;
+    }
+
+    dynamicSet<sizeDataType, sizeDataType, capacityDataType>
+    search(dynamicSetSelf *sourceDynamicSet, sizeDataType left, sizeDataType right)
+    {
+      dynamicSet<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicSet->size, sizeof (sizeDataType));
+      for
+      (
+        sizeDataType position = 1,
+                     candidate = 0;
+        position < sourceDynamicSet->size;
+      )
+      {
+        if (sourceDynamicSet->at(position) == sourceDynamicSet->at(candidate))
+        {
+          candidate++;
+          longestPrefixSuffixTable[position] = candidate;
+          position++;
+        }
+        else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
+        {
+          longestPrefixSuffixTable[position] = 0;
+          position++;
+        }
+      }
+
+      for (sizeDataType sourceIndex = 0; 0 <= left && left < right && right < this->size;)
+      {
+        if (this->at(left) == sourceDynamicSet->at(sourceIndex))
+        {
+          left++;
+          sourceIndex++;
+          if (sourceIndex == sourceDynamicSet->size)
+          {
+            occurences.push(left - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
+        }
+        else if (sourceIndex)
+          sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+        else
+          left++;
+      }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
+
+      return occurences;
+    }
+
     dynamicSet<dynamicSetSelf, sizeDataType, capacityDataType>
     split(dynamicSetSelf *sourceDynamicSet)
     {
@@ -1225,69 +1332,69 @@ class dynamicSet
       return splitDynamicSet;
     }
 
-    void leftShift(sizeDataType step, bool fill = 0)
+    void leftShift(sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(0);
         for (sizeDataType i = 0; i < this->size - 1; i++)
           this->items[i] = this->at(i + 1);
-        this->items[this->size - 1] = first * fill;
+        this->items[this->size - 1] = first;
       }
     }
 
-    void leftShift(sizeDataType size, sizeDataType step, bool fill = 0)
+    void leftShift(sizeDataType size, sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(0);
         for (sizeDataType i = 0; i < size - 1 && size <= this->size; i++)
           this->items[i] = this->at(i + 1);
-        this->items[size - 1] = first * fill;
+        this->items[size - 1] = first;
       }
     }
 
-    void leftShift(sizeDataType left, sizeDataType right, sizeDataType step, bool fill = 0)
+    void leftShift(sizeDataType left, sizeDataType right, sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(left);
         for (; 0 <= left && left < right - 1 && right < this->size; left++)
           this->items[left] = this->at(left + 1);
-        this->items[right] = first * fill;
+        this->items[right] = first;
       }
     }
 
-    void rightShift(sizeDataType step, bool fill = 0)
+    void rightShift(sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(this->size - 1);
         for (sizeDataType i = this->size - 1; i > 0; i--)
           this->items[i] = this->at(i - 1);
-        *this->items = first * fill;
+        *this->items = first;
       }
     }
 
-    void rightShift(sizeDataType size, sizeDataType step, bool fill = 0)
+    void rightShift(sizeDataType size, sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(size - 1);
         for (sizeDataType i = size - 1; i > 0 && size <= this->size; i--)
           this->items[i] = this->at(i - 1);
-        *this->items = first * fill;
+        *this->items = first;
       }
     }
 
-    void rightShift(sizeDataType left, sizeDataType right, sizeDataType step, bool fill = 0)
+    void rightShift(sizeDataType left, sizeDataType right, sizeDataType step)
     {
       for (sizeDataType a = 0; a < step; a++)
       {
         itemsDataType first = this->at(right);
         for (; 0 <= left && right > left && right < this->size; right--)
           this->items[right] = this->at(right - 1);
-        *this->items = first * fill;
+        *this->items = first;
       }
     }
 };

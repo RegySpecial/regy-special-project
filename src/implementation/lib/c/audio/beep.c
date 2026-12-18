@@ -4,7 +4,7 @@
 *@date 2026 June 15th Monday, 12:09:12
 *@license GNU General Public License to stop private corporation to not share source code
 */
-#include "../../../definition/lib/c/audio/beep.h"
+#include "../../../../definition/lib/c/audio/beep.h"
 //open driver /dev/tty0 to produce beep sound using ioctl system call
 bool beep(unsigned long frequency,unsigned long time)
 {

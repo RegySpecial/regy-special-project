@@ -64,10 +64,10 @@ extern "C" {
   
 
   static const char
-    cConsole[] = "src/main/c/console.c",
-    cAudioBeepLibrary[] = "src/lib/c/audio/beep.c",
-    cColorsLibrary[] = "src/lib/c/colors.c",
-    cManageArguments[] = "src/main/c/manageArguments.c",
+    cConsole[] = "src/implementation/main/c/console.c",
+    cAudioBeepLibrary[] = "src/implementation/lib/c/audio/beep.c",
+    cColorsLibrary[] = "src/implementation/lib/c/colors.c",
+    cManageArguments[] = "src/implementation/main/c/manageArguments.c",
     testCppManageArguments[] = "test/c++/manageArguments.cpp",
     amd64_testManageArguments[] = "/home/$USER/Scrivania/testManageArguments",
     amd64_testVideoGame[] = "/home/regyspecial/Scrivania/testVideoGame";

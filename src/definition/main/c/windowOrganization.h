@@ -37,8 +37,7 @@ typedef enum{
 }OptionsDialogElementId;
 #else
 typedef enum{
-  windowIdentifier_mainWindow,
-  
+  windowIdentifier_mainWindow
 }windowIdentifier;
 #endif
 typedef enum{

@@ -132,7 +132,7 @@ class dynamicArray
       if (size > this->capacity)
         return 0;
       
-      for (sizeDataType i = size ; i < this->size; i++)
+      for (sizeDataType i = size; i < this->size; i++)
         this->items[i] = 0;
 
       this->size = size;
@@ -1139,7 +1139,7 @@ class dynamicArray
     search(dynamicArraySelf *sourceDynamicArray)
     {
       dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences;
-      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicArray->getSize(), sizeof (sizeDataType));
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicArray->size, sizeof (sizeDataType));
       for
       (
         sizeDataType position = 1,
@@ -1183,6 +1183,113 @@ class dynamicArray
           sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
         else
           thisIndex++;
+      }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
+
+      return occurences;
+    }
+
+    dynamicArray<sizeDataType, sizeDataType, capacityDataType>
+    search(dynamicArraySelf *sourceDynamicArray, sizeDataType size)
+    {
+      dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicArray->size, sizeof (sizeDataType));
+      for
+      (
+        sizeDataType position = 1,
+                     candidate = 0;
+        position < sourceDynamicArray->size;
+      )
+      {
+        if (sourceDynamicArray->at(position) == sourceDynamicArray->at(candidate))
+        {
+          candidate++;
+          longestPrefixSuffixTable[position] = candidate;
+          position++;
+        }
+        else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
+        {
+          longestPrefixSuffixTable[position] = 0;
+          position++;
+        }
+      }
+
+      for
+      (
+        sizeDataType thisIndex = 0,
+                     sourceIndex = 0;
+        thisIndex < size && size < this->size;
+      )
+      {
+        if (this->at(thisIndex) == sourceDynamicArray->at(sourceIndex))
+        {
+          thisIndex++;
+          sourceIndex++;
+          if (sourceIndex == sourceDynamicArray->size)
+          {
+            occurences.push(thisIndex - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
+        }
+        else if (sourceIndex)
+          sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+        else
+          thisIndex++;
+      }
+      
+      free(longestPrefixSuffixTable);
+      longestPrefixSuffixTable = nullptr;
+
+      return occurences;
+    }
+
+    dynamicArray<sizeDataType, sizeDataType, capacityDataType>
+    search(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
+    {
+      dynamicArray<sizeDataType, sizeDataType, capacityDataType> occurences;
+      sizeDataType *longestPrefixSuffixTable = (sizeDataType *) calloc(sourceDynamicArray->size, sizeof (sizeDataType));
+      for
+      (
+        sizeDataType position = 1,
+                     candidate = 0;
+        position < sourceDynamicArray->size;
+      )
+      {
+        if (sourceDynamicArray->at(position) == sourceDynamicArray->at(candidate))
+        {
+          candidate++;
+          longestPrefixSuffixTable[position] = candidate;
+          position++;
+        }
+        else if (candidate)
+          candidate = longestPrefixSuffixTable[candidate - 1];
+        else
+        {
+          longestPrefixSuffixTable[position] = 0;
+          position++;
+        }
+      }
+
+      for (sizeDataType sourceIndex = 0; 0 <= left && left < right && right < this->size;)
+      {
+        if (this->at(left) == sourceDynamicArray->at(sourceIndex))
+        {
+          left++;
+          sourceIndex++;
+          if (sourceIndex == sourceDynamicArray->size)
+          {
+            occurences.push(left - sourceIndex);
+            sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+          }
+        }
+        else if (sourceIndex)
+          sourceIndex = longestPrefixSuffixTable[sourceIndex - 1];
+        else
+          left++;
       }
       
       free(longestPrefixSuffixTable);

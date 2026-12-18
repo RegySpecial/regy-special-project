@@ -40,7 +40,7 @@ public class ApplicationDelegate : NSObject,
   }
 }
 
-//manageArguments C function from src/main/c/manageArguments.c
+//manageArguments C function from src/implementation/main/c/manageArguments.c
 var gameCtxtStruct : gameContextStructure = manageCommandLineArguments(CommandLine.argc, CommandLine.unsafeArgv)
 let appShare = NSApplication.shared
 let appDelegate = ApplicationDelegate()

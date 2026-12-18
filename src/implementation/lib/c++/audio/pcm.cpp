@@ -1,4 +1,4 @@
-#include "../../../definition/lib/c++/audio/pcm.hpp"
+#include "../../../../definition/lib/c++/audio/pcm.hpp"
 
 pulseCodeModulation::pulseCodeModulation(const char *pulseCodeModulationDriverPath)
 {

@@ -3,13 +3,13 @@
 template <typename targetDataType, typename parameterDataType>
 concept leftShiftAndAssignmentOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator<<=;
+  a.operator<<=(b);
 };
 
 template <typename targetDataType, typename parameterDataType>
 concept rightShiftAndAssignmentOverloading = requires (targetDataType a, parameterDataType b)
 {
-  a.operator>>=;
+  a.operator>>=(b);
 };
 
 template <typename targetDataType, typename parameterDataType>

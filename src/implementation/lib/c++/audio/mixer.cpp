@@ -1,4 +1,4 @@
-#include "../../../definition/lib/c++/audio/mixer.hpp"
+#include "../../../../definition/lib/c++/audio/mixer.hpp"
 
 mixer::mixer(const char *mixerDriverPath)
 {

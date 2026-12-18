@@ -1,24 +1,25 @@
-cConsole =   src/main/c/console.c
-cAudioBeepLibrary = src/lib/c/audio/beep.c
-cColorsLibrary =    src/lib/c/colors.c
-cManageArguments =  src/main/c/manageArguments.c
+cConsole =   src/implementation/main/c/console.c
+cAudioBeepLibrary = src/implementation/lib/c/audio/beep.c
+cColorsLibrary =    src/implementation/lib/c/colors.c
+cManageArguments =  src/implementation/main/c/manageArguments.c
 
 testManageArguments = test/src/implementation/main/c++/manageArguments.cpp
 testBitOperations = test/src/implementation/lib/c++/bitOperations.cpp
 
-goImageLibrary = src/lib/go/CImage.go
+goImageLibrary = src/implementation/lib/go/CImage.go
 
 amd64-testManageArguments = /home/regyspecial/Scrivania/amd64-testManageArguments
 amd64-testVideoGame =       /home/regyspecial/Scrivania/amd64-testVideoGame
 amd64-testBitOperations =   test/bin/exec/elf/linux/amd64/bitOperations
 
-build-amd64-testManageArguments: $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments)
+test-amd64-manageArguments: $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments)
 	g++ -std=c++26 -Wall -Wextra -O $(cManageArguments) $(cColorsLibrary) $(cConsole) $(testManageArguments) -o $(amd64-testManageArguments)
 
-cppDynamicArrays =        src/lib/c++/DSA/dataStructures/dynamicArray.cpp
-amd64-testDynamicArrays = /home/regyspecial/Scrivania/amd64-testDynamicArrays
-build-amd64-testDynamicArrays: $(cppDynamicArrays) $(cConsole)
-	g++ -std=c++26 -Wall -Wextra -O3 $(cppDynamicArrays) $(cConsole) -o $(amd64-testDynamicArrays)
+testCppDynamicArray =        test/src/lib/c++/dynamicArray.cpp
+amd64-testDynamicArray = /home/regyspecial/Scrivania/amd64-testDynamicArray
+
+test-amd64-dynamicArray: $(testCppDynamicArray) $(cConsole)
+	g++ -std=c++26 -Wall -Wextra -O3 $(testCppDynamicArray) $(cConsole) -o $(amd64-testDynamicArray)
 
 386-a-goImageLibrary = bin/lib/static/a/go/elf/linux/386/CImage.a
 
@@ -46,15 +47,15 @@ riscv64-a-goImageLibrary = bin/lib/static/a/go/elf/linux/riscv64/CImage.a
 
 s390x-a-goImageLibrary = bin/lib/static/a/go/elf/linux/s390x/CImage.a
 
-mainWindow =        src/lib/c++/graphic/widgets/window.cpp
-mainScreenButtons = src/lib/c++/graphic/widgets/mainScreenButtons.cpp
-mainDialogs =       src/lib/c++/graphic/widgets/dialog.cpp
-gameModeButtons =   src/lib/c++/graphic/widgets/gameModeButtons.cpp
-form =              src/lib/c++/graphic/widgets/form.cpp
-formTextBox =       src/lib/c++/graphic/widgets/formTextBox.cpp
+mainWindow =        src/implementation/lib/c++/graphic/widgets/window.cpp
+mainScreenButtons = src/implementation/lib/c++/graphic/widgets/mainScreenButtons.cpp
+mainDialogs =       src/implementation/lib/c++/graphic/widgets/dialog.cpp
+gameModeButtons =   src/implementation/lib/c++/graphic/widgets/gameModeButtons.cpp
+form =              src/implementation/lib/c++/graphic/widgets/form.cpp
+formTextBox =       src/implementation/lib/c++/graphic/widgets/formTextBox.cpp
 testVideoGame =     test/src/c++/videoGame.cpp
 
-main = src/main/c++/main.cpp
+main = src/implementation/main/c++/main.cpp
 
 testBeep = test/src/c/beep.c
 
