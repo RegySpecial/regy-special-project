@@ -1232,7 +1232,29 @@ class dynamicSet
         itemsDataType first = this->at(0);
         for (sizeDataType i = 0; i < this->size - 1; i++)
           this->items[i] = this->at(i + 1);
+        this->items[this->size - 1] = first * fill;
+      }
+    }
+
+    void leftShift(sizeDataType size, sizeDataType step, bool fill = 0)
+    {
+      for (sizeDataType a = 0; a < step; a++)
+      {
+        itemsDataType first = this->at(0);
+        for (sizeDataType i = 0; i < size - 1 && size <= this->size; i++)
+          this->items[i] = this->at(i + 1);
         this->items[size - 1] = first * fill;
+      }
+    }
+
+    void leftShift(sizeDataType left, sizeDataType right, sizeDataType step, bool fill = 0)
+    {
+      for (sizeDataType a = 0; a < step; a++)
+      {
+        itemsDataType first = this->at(left);
+        for (; 0 <= left && left < right - 1 && right < this->size; left++)
+          this->items[left] = this->at(left + 1);
+        this->items[right] = first * fill;
       }
     }
 
@@ -1240,9 +1262,31 @@ class dynamicSet
     {
       for (sizeDataType a = 0; a < step; a++)
       {
-        itemsDataType first = this->at(0);
+        itemsDataType first = this->at(this->size - 1);
         for (sizeDataType i = this->size - 1; i > 0; i--)
           this->items[i] = this->at(i - 1);
+        *this->items = first * fill;
+      }
+    }
+
+    void rightShift(sizeDataType size, sizeDataType step, bool fill = 0)
+    {
+      for (sizeDataType a = 0; a < step; a++)
+      {
+        itemsDataType first = this->at(size - 1);
+        for (sizeDataType i = size - 1; i > 0 && size <= this->size; i--)
+          this->items[i] = this->at(i - 1);
+        *this->items = first * fill;
+      }
+    }
+
+    void rightShift(sizeDataType left, sizeDataType right, sizeDataType step, bool fill = 0)
+    {
+      for (sizeDataType a = 0; a < step; a++)
+      {
+        itemsDataType first = this->at(right);
+        for (; 0 <= left && right > left && right < this->size; right--)
+          this->items[right] = this->at(right - 1);
         *this->items = first * fill;
       }
     }
