@@ -45,7 +45,23 @@ NSApplicationDelegate
       self.win.makeKeyAndOrderFront(nil)
       self.winDelegate = windowDelegate(self)
       self.win.delegate = self.winDelegate
-      self.win.backgroundColor = NSColor(red: 1, green: 0, blue: 0, alpha: 1)
+      self.win.backgroundColor = NSColor(red: 0, green: 0, blue: 0, alpha: 1)
+      
+      if let imageToDraw = NSImage(contentsOfFile: "bin/blob/image/author-4745750_1280.jpg")
+      {
+        print(screen.frame.width, " ", screen.frame.height)
+        self.win.miniwindowImage = imageToDraw
+        let imageView: NSImageView = NSImageView(image: imageToDraw)
+        imageView.frame = self.win.frame
+        imageView.imageAlignment = NSImageAlignment.alignCenter
+        imageView.imageScaling = NSImageScaling.scaleProportionallyUpOrDown
+        self.win.contentView?.addSubview(imageView)
+      }
+      else
+      {
+        print("Failed to load background image!")
+        NSApp.terminate(nil)
+      }
 
       let button: NSButton = NSButton(title: "Mortebianca", target: nil, action: nil)
       button.isBordered = true
@@ -89,9 +105,9 @@ class application
     }
     let soundSource = URL(fileURLWithPath: "bin/blob/audio/music/co.ag/Still_so_much_Rage_-_Dark_Ambient_Music.mp3")
     let avplayer: AVPlayer = AVPlayer(url: soundSource)
-    if avplayer.error != nil
+    if let Error = avplayer.error
     {
-      print("Failed to play AVPlayer , \(self.nsapp == nil)")
+      print("Failed to play AVPlayer: \(Error)")
       self.nsapp.terminate(nil)
     }
     avplayer.play()
