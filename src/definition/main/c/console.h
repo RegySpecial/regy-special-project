@@ -13,7 +13,8 @@
 #include <time.h>
 #include <locale.h>
 #if defined __cplusplus || defined c_plusplus
-extern "C" {
+extern "C"
+{
 #endif
   void variableArguments_errorMessage(const char *errorMessageFormat, va_list variableArguments);
 

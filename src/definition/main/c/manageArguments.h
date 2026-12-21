@@ -22,7 +22,8 @@
 #define colorFunctionsRegularExpression "\\s*((hsl|rgb)\\s*\\((\\s*[0-9]{1,3}\\s*\\,){2}\\s*[0-9]{1,3}\\s*\\)|((hsl|rgb)a|cymk)\\s*\\((\\s*[0-9]{1,3}\\s*\\,){3}\\s*[0-9]{1,3}\\s*\\)|cmyka\\s*\\((\\s*[0-9]{1,3}\\s*\\,){4}\\s*[0-9]{1,3}\\s*\\))\\s*"
 
 #if defined __cplusplus || defined c_plusplus
-extern "C" {
+extern "C"
+{
 #endif
   typedef enum
   : unsigned char

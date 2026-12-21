@@ -55,5 +55,6 @@ int main()
 {
   vector a(1, 2, 3), b(3, 4, 5), c = a.operator-(b);
   printf("Vector x:%d, y:%d, z:%d\n", c.getX(), c.getY(), c.getZ());
+  print<vector>(a);
   return 0;
 }

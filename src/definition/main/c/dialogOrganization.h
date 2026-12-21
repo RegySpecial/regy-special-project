@@ -7,7 +7,8 @@
 *@license GNU General Public License to stop private corporation to not share source code
 */
 #if defined __cplusplus || defined c_plusplus
-extern "C" {
+extern "C"
+{
 #endif
   typedef enum
   : unsigned char

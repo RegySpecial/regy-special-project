@@ -38,7 +38,8 @@
 ** Make sure we can call this stuff from C++.
 */
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 
@@ -10691,7 +10692,8 @@ SQLITE_API int sqlite3_deserialize(
 
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 typedef struct sqlite3_rtree_geometry sqlite3_rtree_geometry;
@@ -10800,7 +10802,8 @@ struct sqlite3_rtree_query_info {
 ** Make sure we can call this stuff from C++.
 */
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 
@@ -12567,7 +12570,8 @@ SQLITE_API int sqlite3session_config(int op, void *pArg);
 
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 /*************************************************************************
