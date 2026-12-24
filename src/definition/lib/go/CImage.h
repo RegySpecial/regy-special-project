@@ -25,13 +25,37 @@ extern const char *_GoStringPtr(_GoString_ s);
 
 #include <stdlib.h>
 #include <stdio.h>
-typedef struct{
-  unsigned long
-    width,
-    height,
-    **pixels;
-  char *mime;
-}image;
+
+#if defined __cplusplus || defined c_plusplus
+extern "C"
+{
+#endif
+  typedef enum
+  : unsigned char
+  {
+    cgo_imageColorModel_rgba,
+  	cgo_imageColorModel_rgba64,
+  	cgo_imageColorModel_nrgba,
+  	cgo_imageColorModel_nrgba64,
+  	cgo_imageColorModel_alpha,
+  	cgo_imageColorModel_alpha16,
+  	cgo_imageColorModel_gray,
+  	cgo_imageColorModel_gray16
+  }
+  cgo_imageColorModel;
+  
+  typedef struct
+  {
+    char *mime;
+    unsigned long *pixels;
+    int width,
+        height;
+    cgo_imageColorModel colorModel;
+  }
+  cgo_image;
+#if defined __cplusplus || defined c_plusplus
+}
+#endif
 
 #line 1 "cgo-generated-wrapper"
 
@@ -77,7 +101,7 @@ typedef double _Complex GoComplex128;
   static assertion to make sure the file is being used on architecture
   at least with matching size of GoInt.
 */
-typedef char _check_for_64_bit_pointer_matching_GoInt[sizeof (void*)==64/8 ? 1:-1];
+typedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void*)==64/8 ? 1:-1];
 
 #ifndef GO_CGO_GOSTRING_TYPEDEF
 typedef _GoString_ GoString;
@@ -95,33 +119,11 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
-
-/* Return type for RetrieveImageData */
-struct RetrieveImageData_return {
-  GoInt r0; /* width */
-  GoInt r1; /* height */
-  char * r2; /* mime */
-  char * r3; /* data */
-};
-extern struct RetrieveImageData_return RetrieveImageData(char * path);
-extern void CleanImageData(char * data);
-
-/* Return type for RetrieveDataFromJpegImage */
-struct RetrieveDataFromJpegImage_return {
-  GoInt r0; /* width */
-  GoInt r1; /* height */
-  char * r2; /* data */
-};
-extern struct RetrieveDataFromJpegImage_return RetrieveDataFromJpegImage(char * path);
-
-/* Return type for RetrieveDataFromPngImage */
-struct RetrieveDataFromPngImage_return {
-  GoInt r0; /* width */
-  GoInt r1; /* height */
-  char * r2; /* data */
-};
-extern struct RetrieveDataFromPngImage_return RetrieveDataFromPngImage(char * path);
-extern void RetrieveGifData(char * path);
+extern cgo_image* cgo_png_decode(char* path);
+extern cgo_image* cgo_jpeg_decode(char* path);
+extern cgo_image* cgo_image_decode(char* path);
+extern GoUint8 cgo_image_free(cgo_image* imagePointer);
+extern void RetrieveGifData(char* path);
 
 #ifdef __cplusplus
 }
