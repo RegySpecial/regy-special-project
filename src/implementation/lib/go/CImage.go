@@ -6,13 +6,13 @@ package main
 typedef enum
 : unsigned char
 {
-  cgo_imageColorModel_rgba
-	cgo_imageColorModel_rgba64
-	cgo_imageColorModel_nrgba
-	cgo_imageColorModel_nrgba64
-	cgo_imageColorModel_alpha
-	cgo_imageColorModel_alpha16
-	cgo_imageColorModel_gray
+  cgo_imageColorModel_rgba,
+	cgo_imageColorModel_rgba64,
+	cgo_imageColorModel_nrgba,
+	cgo_imageColorModel_nrgba64,
+	cgo_imageColorModel_alpha,
+	cgo_imageColorModel_alpha16,
+	cgo_imageColorModel_gray,
 	cgo_imageColorModel_gray16
 }
 cgo_imageColorModel;
@@ -20,14 +20,17 @@ cgo_imageColorModel;
 typedef struct
 {
   char *mime;
-  unsigned long **pixels;
+  unsigned long *pixels;
   int width,
       height;
   cgo_imageColorModel colorModel;
 }
 cgo_image;
 
-void cgo_image_allocatePixels(cgo_image *imagePointer);
+static void cgo_image_allocate(cgo_image *imagePointer)
+{
+  
+}
 */
 import "C"
 import "unsafe"
@@ -39,83 +42,89 @@ import "fmt"
 import "os"
 
 //export cgo_image_decode
-func cgo_image_decode(path *C.Char) *C.cgo_image {
+func cgo_image_decode(path *C.char) *C.cgo_image {
   file, fileError := os.Open(C.GoString(path))
 
-  defer file.Close()
-
-  if fileError != nil
-  {
-    fmt.Printerr("File opening failure: ", fileError)
+  if fileError != nil {
+    fmt.Println("File opening failure: ", fileError)
     return nil
   }
 
   goImage, imageMime, decodingError := image.Decode(file)
 
-  if decodingError != nil
-  {
-    fmt.Printerr("File decoding failure: ", decodingError)
+  if decodingError != nil {
+    fmt.Println("File decoding failure: ", decodingError)
     return nil
   }
 
-  var imageWidth, imageHeight int = goImage.Bounds().Max.X, goImage.Bounds().Max.y
+  var imageHeapPointer *C.cgo_image = (*C.cgo_image)(C.malloc(C.sizeof_cgo_image))
 
-  var newRedGreenBlueAlpha image.NRGBA = image.NewNRGBA(goImage)
-
-  for y := 0; y < imageHeight; y++
-  {
-    var imagePixels_unsafePointer = unsafe.Pointer(imageHeapPointer.pixels)
-    *(uintptr(imagePixels_unsafePointer) + y) = C.calloc(imageWidth, C.sizeof_unsigned_long)
-    for x := 0; x < imageWidth; x++
-    {
-      *(*(imageHeapPointer.pixels + y) + x) = 
-    }
-  }
-
-  var imageHeapPointer *C.cgo_image = C.malloc(C.sizeof_cgo_image)
-
-  if imageHeapPointer == nil
-  {
-    fmt.Printerr("C.cgo_image heap allocation failure!")
+  if imageHeapPointer == nil {
+    fmt.Println("C.cgo_image heap allocation failure!")
     return nil
   }
 
-  defer
-  {
+  (*imageHeapPointer).width = C.int(goImage.Bounds().Dx())
+  (*imageHeapPointer).height = C.int(goImage.Bounds().Dy())
+
+  (*imageHeapPointer).mime = C.CString(imageMime)
+
+  if (*imageHeapPointer).mime == nil {
+    fmt.Println("C.cgo_image.mime heap allocation failure!")
     C.free(unsafe.Pointer(imageHeapPointer))
     imageHeapPointer = nil
-  }
-
-  imageHeapPointer.pixels = C.calloc(imageHeight, imageWidth)
-
-  if imageHeapPointer.pixels == nil
-  {
-    fmt.Printerr("C.cgo_image.pixels heap allocation failure!")
     return nil
   }
 
-  for y := 0; y < imageHeight; y++
-  {
-    *(imageHeapPointer.pixels + y) = C.calloc(imageWidth, C.sizeof_unsigned_long)
-    for x := 0; x < imageWidth; x++
-    {
-      *(*(imageHeapPointer.pixels + y) + x) = 
+  if (*imageHeapPointer).pixels == nil {
+    fmt.Println("C.cgo_image.pixels heap allocation failure!")
+    C.free(unsafe.Pointer((*imageHeapPointer).mime))
+    (*imageHeapPointer).mime = nil
+    C.free(unsafe.Pointer(imageHeapPointer))
+    imageHeapPointer = nil
+    return nil
+  }
+
+  var newRedGreenBlueAlpha *image.NRGBA = image.NewNRGBA(goImage.Bounds())
+
+  (*imageHeapPointer).pixels = (*C.ulong)(C.calloc((*imageHeapPointer).height * (*imageHeapPointer).width, C.sizeof_ulong))
+
+  if (*imageHeapPointer).pixels == nil {
+    fmt.Println("C.cgo_image.pixels heap allocation failure!")
+    C.free(unsafe.Pointer(imageHeapPointer))
+    imageHeapPointer = nil
+    return nil
+  }
+
+  for y := C.int(0); y < (*imageHeapPointer).height; y++ {
+    for x := C.int(0); x < (*imageHeapPointer).width; x++ {
+      newRedGreenBlueAlpha.Set(int(x), int(y), goImage.At(int(x), int(y)))
+      var pixels = (*C.ulong)(unsafe.Add(unsafe.Pointer((*imageHeapPointer).pixels), C.sizeof_ulong * x * (*imageHeapPointer).height))
+      *pixels = newRedGreenBlueAlpha.Pix[int(y * (*imageHeapPointer).height + x)]
     }
   }
+
+  file.Close()
+  file = nil
+
+  return imageHeapPointer
 }
 
 //export cgo_image_free
-func cgo_image_free(cgo_image *C.image) {
-  if cgo_image != nil
-  {
-    C.free(unsafe.Pointer(cgo_image))
-    cgo_image = nil
+func cgo_image_free(imagePointer *C.cgo_image) {
+  if (*imagePointer).pixels != nil {
+    C.free(unsafe.Pointer((*imagePointer).pixels))
+    (*imagePointer).pixels = nil
+  }
+
+  if imagePointer != nil {
+    C.free(unsafe.Pointer(imagePointer))
+    imagePointer = nil
   }
 }
 
 //export RetrieveImageData
-func RetrieveImageData(path*C.char)(width,height int,mime,data*C.char)
-{
+func RetrieveImageData(path*C.char)(width,height int,mime,data*C.char) {
   file,err:=os.Open(C.GoString(path))
   if err!=nil{
     fmt.Println("error while loading the file")
@@ -145,8 +154,7 @@ func RetrieveImageData(path*C.char)(width,height int,mime,data*C.char)
 }
 
 //export CleanImageData
-func CleanImageData(data*C.char)
-{
+func CleanImageData(data*C.char) {
   if data!=nil{
     C.free(unsafe.Pointer(data))
     data=nil
@@ -154,8 +162,7 @@ func CleanImageData(data*C.char)
 }
 
 //export RetrieveDataFromJpegImage
-func RetrieveDataFromJpegImage(path*C.char)(width,height int,data*C.char)
-{
+func RetrieveDataFromJpegImage(path*C.char)(width,height int,data*C.char) {
   file,err:=os.Open(C.GoString(path))
   if err!=nil{
     fmt.Println("error while loading the file")
@@ -186,8 +193,7 @@ func RetrieveDataFromJpegImage(path*C.char)(width,height int,data*C.char)
   return jpegFile.Bounds().Dx(),jpegFile.Bounds().Dy(),(*C.char)(ImageData)
 }
 //export RetrieveDataFromPngImage
-func RetrieveDataFromPngImage(path*C.char)(width int,height int,data*C.char)
-{
+func RetrieveDataFromPngImage(path*C.char)(width int,height int,data*C.char) {
   file,err:=os.Open(C.GoString(path))
   if err!=nil{
     fmt.Println("error while loading the file")
@@ -219,8 +225,7 @@ func RetrieveDataFromPngImage(path*C.char)(width int,height int,data*C.char)
   return pngFile.Bounds().Max.X-pngFile.Bounds().Min.X,pngFile.Bounds().Max.Y-pngFile.Bounds().Min.Y,(*C.char)(ImageData)
 }
 //export RetrieveGifData
-func RetrieveGifData(path*C.char)
-{
+func RetrieveGifData(path*C.char) {
   file,err:=os.Open(C.GoString(path))
   if err!=nil{
     fmt.Println("error while loading the file")
@@ -234,5 +239,4 @@ func RetrieveGifData(path*C.char)
   fmt.Print(gifFile)
 }
 
-func main()
-{}
+func main() {}
