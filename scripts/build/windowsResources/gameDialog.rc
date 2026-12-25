@@ -1,0 +1,14 @@
+6 DIALOG 20, 20, 980, 980
+STYLE WS_POPUP
+CAPTION "Gioca"
+FONT 10, "Magneto"
+{
+    CTEXT "Difficoltà gioco", 0, 20, 20, 250, 20
+    PUSHBUTTON "Semplice", 1, 20, 40, 250, 20, BS_OWNERDRAW
+    PUSHBUTTON "Intermedia", 2, 20, 40, 250, 20, BS_OWNERDRAW
+    PUSHBUTTON "Avanzata", 3, 20, 40, 250, 20, BS_OWNERDRAW
+    PUSHBUTTON "Estrema", 4, 20, 40, 250, 20, BS_OWNERDRAW
+    LTEXT "1.I pulsanti di suggerimento e per saltare i rompicapi si ricaricano più velocemente (30 secondi)\n2.I rompicapi non richiedono competenze particolari\n3.Le azioni disponibili sono presenti all'interno della mappa", 5, 20, 60, 250, 200
+    PUSHBUTTON "Conferma", 6, 25, 900, 450, 100
+    PUSHBUTTON "Non Confermare", 7, 25, 900, 450, 100
+}

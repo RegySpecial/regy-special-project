@@ -309,7 +309,7 @@ func cgo_image_decode(path *C.char) *C.cgo_image {
 }
 
 //export cgo_image_free
-func cgo_image_free(imagePointer *C.cgo_image) bool {
+func cgo_image_free(imagePointer *C.cgo_image) {
   if (*imagePointer).pixels != nil {
     C.free(unsafe.Pointer((*imagePointer).pixels))
     (*imagePointer).pixels = nil
@@ -324,8 +324,6 @@ func cgo_image_free(imagePointer *C.cgo_image) bool {
     C.free(unsafe.Pointer(imagePointer))
     imagePointer = nil
   }
-
-  return (*imagePointer).pixels == nil && (*imagePointer).mime == nil && imagePointer == nil
 }
 
 //export RetrieveGifData
