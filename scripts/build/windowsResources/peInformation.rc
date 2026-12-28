@@ -1,0 +1,34 @@
+/*
+*@description Windows resource script where are defined information about PE file informations of the videogame and dialog windows structures
+*@author Regy Special
+*@date (First version [Windows 11]) 2026 June 11th Thursday, 00:05:17
+*@license GNU General Public License to stop private corporation to not share source code
+*/
+
+IconId ICON "F:/Regy Special/Regy Special Project/binary large objects/images/RegySpecial.ico"
+1 VERSIONINFO
+FILEVERSION 0, 0, 0, 0
+PRODUCTVERSION 0, 0, 0, 0
+FILEOS 0x4L
+FILETYPE 0x1L
+FILESUBTYPE 0
+{
+    BLOCK "StringFileInfo"
+    {
+        //Italian Italian
+        BLOCK "041004B0"
+        {
+            VALUE "FileDescription", "Tentativo di creare un videogioco da zero"
+            VALUE "ProductVersion", "0.0.0.0"
+            VALUE "ProductName", "RegySpecial"
+            VALUE "Version", "0.0.0.0"
+            VALUE "LegalCopyright", "Regy Special"
+            VALUE "OriginalFileName", "RegySpecial.exe"
+            VALUE "FileVersion", "0.0.0.0"
+        }
+    }
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x0410, 1200
+    }
+}
