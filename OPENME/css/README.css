@@ -9,6 +9,13 @@ html
   background-color: black;
 }
 
+form
+{
+  width: 100%;
+  gap: 10% 10%;
+  display: grid;
+}
+
 #programmingLanguagesUse
 {
   border: solid 1px lime;

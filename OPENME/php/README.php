@@ -10,11 +10,14 @@
     <meta charset="UTF-8">
     <meta name="application-name" content="github/Regy special/regy-special-project/README.php">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="README.css">
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@v13-beta/dist/mermaid.min.js"><script>
-    <script defer src="README.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/README.css">
+    <script defer src="../javascript/README.js"></script>
   </head>
   <body>
+    <form method="GET">
+      <input type="search" placeholder="inserire qui una stringa" name="HTMLFilter" id="HTMLFilter">
+      <input type="search" placeholder="inserire una lingua" name="languageFilter" id="languageFilter">
+    </form>
     <h1>Regy Special Project</h1>
     <hr>
     <h2>Autore: Regy Special</h2>
@@ -59,6 +62,25 @@
         <td>C/Swift</td>
         <td>MacOS e cloni (iOS, tvOS...)</td>
         <td>Unix system calls, AppKit, UIKit, AVKit and other Apple Frameworks</td>
+      </tr>
+    </table>
+
+    <table>
+      <caption>Programmi usati</caption>
+      <tr>
+        <td>yt-dlp</td>
+      </tr>
+      <tr>
+        <td>GNU C Compiler</td>
+      </tr>
+      <tr>
+        <td>GNU C++ Compiler</td>
+      </tr>
+      <tr>
+        <td>Google Official Go Compiler</td>
+      </tr>
+      <tr>
+        <td>Apple Official Swift Compiler</td>
       </tr>
     </table>
 
@@ -160,6 +182,6 @@
       <text x="500" y="500" style="fill:red;stroke=blue;font-size:100px;">Swift</text>
     </svg>
 
-    <iframe src="../organization/php/projectStructure.php" width="100%"></iframe>
+    <iframe src="../../organization/projectStructure/php/projectStructure.php" width="100%"></iframe>
   </body>
 </html>
