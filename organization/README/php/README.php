@@ -10,11 +10,11 @@
     <meta charset="UTF-8">
     <meta name="application-name" content="github/Regy special/regy-special-project/README.php">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../css/README.css">
-    <script defer src="../javascript/README.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <script defer src="../javascript/script.js"></script>
   </head>
   <body>
-    <form method="GET">
+    <form method="GET" id="formBar">
       <input type="search" placeholder="inserire qui una stringa" name="HTMLFilter" id="HTMLFilter">
       <input type="search" placeholder="inserire una lingua" name="languageFilter" id="languageFilter">
     </form>
@@ -65,6 +65,17 @@
       </tr>
     </table>
 
+    <h1>Prorammi usati</h1>
+    <ol>
+      <li>yt-dlp</li>
+      <li>MinGW</li>
+      <li>Make</li>
+      <li>GNU C Compiler (gcc)</li>
+      <li>GNU C++ Compiler (g++)</li>
+      <li>Google Official Go Compiler (go)</li>
+      <li>Apple Official Swift Compiler (swiftc)</li>
+    </ol>
+
     <table>
       <caption>Programmi usati</caption>
       <tr>
@@ -84,6 +95,10 @@
       </tr>
     </table>
 
+    <div>
+      <h2>Impieghi dei linguaggi di programmazione</h2>
+    </div>
+
     <table>
       <caption>Impieghi dei linguaggi di programmazione:</caption>
       <tr>
@@ -95,15 +110,14 @@
         <td>C</td>
         <td>Windows e cloni (React OS, GreenTeaOS)</td>
         <td>WinAPI</td>
+        <td>X Server</td>
       </tr>
       <tr>
         <td>C++</td>
-        <td>Windows e cloni (React OS, GreenTeaOS)</td>
-        <td>coso</td>
+        <td>Unix e cloni (Linux, FreeBSD, NetBSD, OpenBSD...)</td>
       </tr>
       <tr>
         <td>Go</td>
-        <td>Unix e cloni (Linux, FreeBSD, NetBSD, OpenBSD...)</td>
         <td>Xorg or Wayland Graphic Server</td>
       </tr>
       <tr>
@@ -182,6 +196,6 @@
       <text x="500" y="500" style="fill:red;stroke=blue;font-size:100px;">Swift</text>
     </svg>
 
-    <iframe src="../../organization/projectStructure/php/projectStructure.php" width="100%"></iframe>
+    <iframe src="../../projectStructure/php/projectStructure.php" width="100%"></iframe>
   </body>
 </html>

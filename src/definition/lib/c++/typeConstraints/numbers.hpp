@@ -1,7 +1,7 @@
 #ifndef lib_cpp_typeConstraints_operatorOverloading_numbersHpp
 #define lib_cpp_typeConstraints_operatorOverloading_numbersHpp
 
-#include "comparison.hpp"
+#include "operatorOverloading/comparison.hpp"
 
 template <typename signedDataType>
 concept signedNumber = !lowerOverloading<signedDataType, int> && (signedDataType) -1 < 0;

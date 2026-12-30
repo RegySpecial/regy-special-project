@@ -1,7 +1,6 @@
-*
+*, ::placeholder
 {
   color: lime;
-  border-color: lime;
 }
 
 html
@@ -9,11 +8,29 @@ html
   background-color: black;
 }
 
-form
+#formBar
 {
   width: 100%;
-  gap: 10% 10%;
+  padding: 0.1%;
+  gap: 0.1%;
   display: grid;
+  grid-template-columns: auto auto;
+  & input
+  {
+    background: transparent;
+  }
+}
+
+body
+{
+  width: 100vw;
+  padding: 0;
+  margin: 0;
+}
+
+table, hr, th, td, #formBar, input
+{
+  border: solid 1px lime;
 }
 
 #programmingLanguagesUse
