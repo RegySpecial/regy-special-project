@@ -984,7 +984,7 @@ class dynamicArray
     
     dynamicArraySelf join(dynamicArraySelf *sourceDynamicArray)
     {
-      dynamicArraySelf returnSet;
+      dynamicArraySelf returnSet(this->items, this->size, this->capacity);
       returnSet.merge(sourceDynamicArray);
       
       for (sizeDataType i = 0; i < returnSet.size - 1; i++)
@@ -999,7 +999,7 @@ class dynamicArray
     
     dynamicArraySelf join(dynamicArraySelf *sourceDynamicArray, sizeDataType size)
     {
-      dynamicArraySelf returnSet;
+      dynamicArraySelf returnSet(this->items, this->size, this->capacity);
       returnSet.merge(sourceDynamicArray, size);
        
       for (sizeDataType i = 0; i < returnSet.size - 1; i++)
@@ -1014,7 +1014,7 @@ class dynamicArray
     
     dynamicArraySelf join(dynamicArraySelf *sourceDynamicArray, sizeDataType left, sizeDataType right)
     {
-      dynamicArraySelf returnSet;
+      dynamicArraySelf returnSet(this->items, this->size, this->capacity);
       returnSet.merge(sourceDynamicArray, left, right);
        
       for (sizeDataType i = 0; i < returnSet.size - 1; i++)

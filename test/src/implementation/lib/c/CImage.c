@@ -2,6 +2,12 @@
 
 int main(int argumentCount, char *argumentVector[])
 {
+  if (argumentCount != 2)
+  {
+    perror("Image missing!\n");
+    return 1;
+  }
+
   cgo_image *image = cgo_image_decode(argumentVector[1]);
 
   cgo_image *jpeg = cgo_jpeg_decode(argumentVector[1]);
