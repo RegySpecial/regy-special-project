@@ -1,0 +1,1 @@
+let A: application = application(CommandLine.argc, CommandLine.unsafeArgv)
