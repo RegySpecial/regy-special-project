@@ -8,19 +8,19 @@
     <meta name="keywords" content="Regy Special, RegySpecial, regyspecial, REGYSPECIAL, regy special, REGY SPECIAL">
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../css/web.css" type="text/css">
-    <link rel="icon" href="../../bin/blob/images/RegySpecial.jpg" type="image/jpeg">
+    <link rel="icon" href="../../res/blob/images/RegySpecial.jpg" type="image/jpeg">
     <script defer src="../js/web.js" type="text/javascript"></script>
   </head>
   <body>
     <audio
       controls
-      src="../../bin/blob/audio/music/co.ag/Sinister_Dark_Ambient_Background_Music_-_Dark_Rage_[_YouConvert.net_].mp3"
+      src="../../res/blob/audio/music/co.ag/Sinister_Dark_Ambient_Background_Music_-_Dark_Rage_[_YouConvert.net_].mp3"
       id="music"
       autoplay
     >
     </audio>
     <section id="intro">
-      <img src="../../bin/blob/image/icons/RegySpecial.ico">
+      <img src="../../res/blob/image/icons/RegySpecial.ico">
       <h1>A videogame developed by Regy Special</h1>
     </section>
     <section id="buttonGrid">

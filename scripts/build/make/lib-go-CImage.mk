@@ -20,13 +20,13 @@ wasm-js-static-lib-go-CImage = build/lib/static/go/a/elf/js/wasm/CImage.a
 amd64-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/amd64/CImage.a
 
 build-amd64-linux-static-lib: $(amd64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
-  GOOS=linux GOARCH=amd64 go build -buildmode=c-archive -o $(amd64-linux-static-lib-go-CImage) $(lib-go-CImage.go)
+  GOOS=linux GOARCH=amd64 go build -buildmode=c-archive -o $(amd64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
 
 arm-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/arm/CImage.a
 arm64-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/arm64/CImage.a
 
-build-arm64-linux-static-lib: $(amd64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
-  GOOS=linux GOARCH=arm64 go build -buildmode=c-archive -o $(amd64-linux-static-lib-go-CImage) $(lib-go-CImage.go)
+build-arm64-linux-static-lib: $(arm64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
+  GOOS=linux GOARCH=arm64 go build -buildmode=c-archive -o $(arm64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
 
 loong64-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/loong64/CImage.a
 mips-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/mips/CImage.a
@@ -38,7 +38,7 @@ ppc64le-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/ppc64le/CIm
 riscv64-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/riscv64/CImage.a
 
 build-riscv64-linux-static-lib: $(amd64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
-  GOOS=linux GOARCH=riscv64 go build -buildmode=c-archive -o $(amd64-linux-static-lib-go-CImage) $(lib-go-CImage.go)
+  GOOS=linux GOARCH=riscv64 go build -buildmode=c-archive -o $(amd64-linux-static-lib-go-CImage) $(src-implementation-lib-go-CImage)
 
 s390x-linux-static-lib-go-CImage = build/lib/static/go/a/elf/linux/s390x/CImage.a
 386-netbsd-static-lib-go-CImage = build/lib/static/go/a/elf/netbsd/386/CImage.a

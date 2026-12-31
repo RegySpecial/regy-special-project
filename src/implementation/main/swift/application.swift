@@ -15,7 +15,7 @@ class application
     
     self.nextStepApplication.delegate = self.delegate
     self.nextStepApplication.setActivationPolicy(.regular)
-    self.icon = NSImage(contentsOfFile: "bin/blob/image/icons/RegySpecial.ico")
+    self.icon = NSImage(contentsOfFile: "res/blob/image/icons/RegySpecial.ico")
     
     if self.icon == nil
     {
@@ -59,7 +59,7 @@ let a: NSApplication! = NSApplication.shared
 let appDelegate = applicationDelegate()
 a.delegate = appDelegate
 a.setActivationPolicy(.regular)
-a.applicationIconImage = NSImage(contentsOfFile: "bin/blob/image/icons/RegySpecial.ico")
+a.applicationIconImage = NSImage(contentsOfFile: "res/blob/image/icons/RegySpecial.ico")
 if a.applicationIconImage == nil
 {
   errorMessage("Application image at file system path \(a.applicationIconImage) has not been found!")
@@ -71,14 +71,14 @@ do
   let avplayer: AVPlayer? = AVPlayer(url: soundSource)
   if avplayer == nil
   {
-    errorMessage("Cannot start AVPlayer and play bin/blob/audio/music/co.ag/Still_so_much_Rage_-_Dark_Ambient_Music.mp3\n")
+    errorMessage("Cannot start AVPlayer and play res/blob/audio/music/co.ag/Still_so_much_Rage_-_Dark_Ambient_Music.mp3\n")
     NSApp.terminate(nil)
   }
   avplayer?.play()
 }
 catch
 {
-  errorMessage("Cannot start AVPlayer and play bin/blob/audio/music/co.ag/Still_so_much_Rage_-_Dark_Ambient_Music.mp3\n")
+  errorMessage("Cannot start AVPlayer and play res/blob/audio/music/co.ag/Still_so_much_Rage_-_Dark_Ambient_Music.mp3\n")
   NSApp.terminate(nil)
 }
 

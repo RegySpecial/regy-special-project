@@ -26,7 +26,7 @@ public class mainWindow : widget
     let appDelegate = applicationDelegate()
     self.application.delegate = appDelegate
     self.applciation.setActivationPolicy(.regular)
-    slef.application.applicationIconImage = NSImage(contentsOfFile: "bin/blob/image/icons/RegySpecial.ico")
+    slef.application.applicationIconImage = NSImage(contentsOfFile: "res/blob/image/icons/RegySpecial.ico")
     if self.application.applicationIconImage == nil
     {
       print("Application image is \(a.applicationIconImage): Not Found!")

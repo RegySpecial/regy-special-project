@@ -1,1 +1,1 @@
-let A: application = application(CommandLine.argc, CommandLine.unsafeArgv)
+let mainApplication: application = application(CommandLine.argc, CommandLine.unsafeArgv)
