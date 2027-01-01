@@ -1035,10 +1035,10 @@ class dynamicArray
           if (sourceDynamicArray->at(sourceIndex) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(sourceIndex));
       
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
@@ -1053,10 +1053,10 @@ class dynamicArray
           if (sourceDynamicArray->at(sourceIndex) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(sourceIndex));
        
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
@@ -1071,10 +1071,10 @@ class dynamicArray
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));
   
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
@@ -1089,10 +1089,10 @@ class dynamicArray
           if (sourceDynamicArray->at(sourceIndex) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(sourceIndex));
       
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
@@ -1107,10 +1107,10 @@ class dynamicArray
           if (sourceDynamicArray->at(sourceIndex) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(sourceIndex));
       
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
@@ -1125,10 +1125,10 @@ class dynamicArray
           if (sourceDynamicArray->at(left) == this->at(thisIndex))
             returnDynamicArray.push(sourceDynamicArray->at(left));
   
-      for (sizeDataType i = 0; i < returnDynamicArray->size - 1; i++)
-        for (sizeDataType j = i + 1; j < returnDynamicArray->size;)
-          if (returnDynamicArray->at(i) == returnDynamicArray->at(j))
-            returnDynamicArray->remove(j);
+      for (sizeDataType i = 0; i < returnDynamicArray.size - 1; i++)
+        for (sizeDataType j = i + 1; j < returnDynamicArray.size;)
+          if (returnDynamicArray.at(i) == returnDynamicArray.at(j))
+            returnDynamicArray.remove(j);
           else
             j++;
       
